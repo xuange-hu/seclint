@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.1 — 2026-12-14
+
+- Vendor `workflowlint` 0.2.0 so the copied engine matches upstream. The
+  dispatcher only calls `scan`, so nothing changes in the report; drift between
+  a vendored copy and its repository is the thing this bump removes.
+
 ## 0.11.0 — 2026-12-14
 
 - **`--format markdown`**, because the reviewer reads the pull request, not the
