@@ -2,6 +2,13 @@
   "version": 1,
   "accepted": [
     {
+      "fingerprint": "d494ca1870a2ec52",
+      "rule": "db-password-assignment",
+      "uri": "docs/PROMOTION.md",
+      "level": "warning",
+      "message": "Database password assignment (confidence=likely, entropy=3.45, masked=hunt**********nt); bucket:docs"
+    },
+    {
       "fingerprint": "5eba57c2b3d2bba8",
       "rule": "ENV001",
       "uri": "tests/fixtures/.env",
