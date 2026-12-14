@@ -41,7 +41,13 @@ def findings_rows(findings: list[dict]) -> list[dict]:
 
 
 def to_text(
-    document: dict, engine_rows: list[dict], version: str, matched: int, considered: int, suppressed: int = 0
+    document: dict,
+    engine_rows: list[dict],
+    version: str,
+    matched: int,
+    considered: int,
+    suppressed: int = 0,
+    inline=None,
 ) -> str:
     rows = findings_rows(document["runs"][0]["results"])
     summary = summarise(document)
@@ -72,9 +78,11 @@ def to_text(
         message = row["message"].replace("\n", " ")
         if len(message) > 96:
             message = message[:93] + "..."
+        # 规则名比列宽还长时 ljust 不再补空格，消息会直接粘在规则号后面
+        rule_cell = row["rule"].ljust(rule_width) if len(row["rule"]) < rule_width else row["rule"] + " "
         out.append(
             f"  {row['line']:>4}  {GLYPH.get(row['level'], '?'):1}  "
-            f"{row['rule'].ljust(rule_width)}{message}{mark} [{engine}]"
+            f"{rule_cell}{message}{mark} [{engine}]"
         )
 
     out.append("")
@@ -86,10 +94,15 @@ def to_text(
     )
     if suppressed:
         out.append(f"{suppressed} accepted by the baseline, not reported")
+    if inline is not None and inline.suppressed:
+        out.append(
+            f"{inline.suppressed} suppressed by inline directives "
+            f"({inline.directives} found, {inline.unused} unused)"
+        )
     return "\n".join(out)
 
 
-def to_json(document: dict, engine_rows: list[dict], version: str, suppressed: int = 0) -> dict:
+def to_json(document: dict, engine_rows: list[dict], version: str, suppressed: int = 0, inline=None) -> dict:
     rows = findings_rows(document["runs"][0]["results"])
     summary = summarise(document)
     return {
@@ -102,6 +115,7 @@ def to_json(document: dict, engine_rows: list[dict], version: str, suppressed: i
             "max_level": summary["max_level"],
             "files": len(summary["files"]),
             "suppressed": suppressed,
+            **(inline.as_dict() if inline is not None else {}),
         },
         "engines": engine_rows,
         "findings": rows,

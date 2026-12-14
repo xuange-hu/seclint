@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.8.0 — 2026-12-14
+
+- **Inline suppression** (`seclint: ignore RULE`, `ignore-next-line`,
+  `ignore-file`). The baseline can only say "this repository already had these
+  findings"; it cannot say "this line is intentional". A comment can, and it
+  gets reviewed with the code. Rules take a comma list, `*`, or nothing (= all).
+- Suppression is reported, never silent: the text report ends with
+  `N suppressed by inline directives (M found, K unused)`, and the unused count
+  also goes to stderr — a directive matching nothing is a stale ignore.
+- `--no-inline-ignores` for a run that must not honour comments.
+- JSON gains `inline_suppressed` / `inline_directives` / `inline_unused`; the
+  MCP `scan` tool applies the same rules as the CLI, so an agent and a human
+  read the same report.
+- 49 tests (was 42).
+
 ## 0.7.0 — 2026-12-14
 
 - `seclint scan --changed` (and `--since REV`): only the paths git reports as

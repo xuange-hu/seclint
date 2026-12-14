@@ -208,6 +208,41 @@ A finding is identified by rule, file and message — **not** by line, so
 reformatting a file or inserting a line above does not resurrect the whole
 baseline. Commit the JSON, review it in pull requests like any other file.
 
+## Suppressing one line, not one file
+
+A baseline is a file-level statement ("this repo already had 110 findings"). It
+cannot express "this line is fine, and the reason is here". So a comment is
+enough, and it travels with the code review:
+
+```bash
+DB_PASSWORD=changeme        # seclint: ignore ENV001,secretsweep:db-password-assignment
+```
+
+```dockerfile
+# seclint: ignore-next-line LYR401
+ENV BUILD_TOKEN=placeholder
+```
+
+```conf
+# seclint: ignore-file SHD006          (only this file, only this rule)
+# seclint: ignore-file                 (this file, every rule — say why in the comment above)
+```
+
+Three forms, three scopes: same line, next line, whole file. Rules may be a
+comma list, `*`, or omitted to mean "everything here".
+
+The part that matters more than the feature: **suppression is never silent**.
+
+```text
+50 findings (24 error, 9 warning, 17 note) · 28 corroborated · max error
+2 suppressed by inline directives (3 found, 1 unused)
+```
+
+The unused count goes to stderr as well, because a directive that matches
+nothing is a stale ignore — a rule id that was renamed, or a line that moved.
+A scanner whose ignore list silently stops matching is a scanner that silently
+stops working. `--no-inline-ignores` turns the whole mechanism off for a run.
+
 ## How it works
 
 ```

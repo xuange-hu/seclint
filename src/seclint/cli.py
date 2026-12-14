@@ -11,7 +11,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import baseline, diff, discover, registry, report, runner
+from . import baseline, diff, discover, registry, report, runner, suppress
 from .__about__ import __version__
 from .discover import plan
 from .sarif import merge, relativize
@@ -80,6 +80,13 @@ def command_scan(args: argparse.Namespace) -> int:
     documents = [(item.engine.name, relativize(item.run, Path.cwd())) for item in runs if item.run]
     document = merge(documents, version=__version__)
 
+    # Inline directives run before the baseline: a comment naming the rule is a
+    # narrower statement than a whole-file baseline entry, so it must win.
+    inline = suppress.apply(document, Path.cwd(), enabled=not args.no_inline_ignores)
+    if inline.unused and not args.quiet:
+        print(f"seclint: {inline.unused} inline directive(s) matched nothing "
+              f"(stale ignore or wrong rule id)", file=sys.stderr)
+
     suppressed = 0
     if args.write_baseline:
         written = baseline.write(Path(args.write_baseline), document)
@@ -94,9 +101,9 @@ def command_scan(args: argparse.Namespace) -> int:
     if args.format == "sarif":
         text = json.dumps(document, indent=2, ensure_ascii=False)
     elif args.format == "json":
-        text = json.dumps(report.to_json(document, rows, __version__), indent=2, ensure_ascii=False)
+        text = json.dumps(report.to_json(document, rows, __version__, suppressed, inline), indent=2, ensure_ascii=False)
     else:
-        text = report.to_text(document, rows, __version__, matched, considered, suppressed)
+        text = report.to_text(document, rows, __version__, matched, considered, suppressed, inline)
 
     if args.output:
         Path(args.output).write_text(text + "\n", encoding="utf-8")
@@ -187,6 +194,8 @@ def build_parser() -> argparse.ArgumentParser:
     scan.add_argument("--since", metavar="REV", help="with --changed: diff against this revision instead of HEAD")
     scan.add_argument("--baseline", metavar="FILE", help="accept the findings recorded in this file and report only what is new")
     scan.add_argument("--write-baseline", metavar="FILE", help="record the current findings as accepted")
+    scan.add_argument("--no-inline-ignores", action="store_true",
+                      help="ignore `seclint: ignore` comments (they suppress by default)")
     scan.add_argument("-o", "--output", help="write the report to a file instead of stdout")
     scan.add_argument("--quiet", action="store_true", help="write nothing, exit code only")
     scan.set_defaults(func=command_scan)
