@@ -12,7 +12,7 @@ reports cannot.
 ## The experiment
 
 Take one directory with a deliberately bad `Dockerfile`, a compose file, a
-`crontab`, an `sshd_config` and a leaf certificate. Run eight auditors over it
+`crontab`, an `sshd_config` and a leaf certificate. Run ten auditors over it
 and merge the results.
 
 ```console

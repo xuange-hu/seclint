@@ -65,7 +65,7 @@ which is what that repository is full of by design — a demo, not a deployment.
 
 ## It runs on itself
 
-`selfscan` in CI runs all eight engines over this repository and gates on a
+`selfscan` in CI runs all ten engines over this repository and gates on a
 committed `.seclint-baseline.json`. The fixtures are deliberately broken and are
 recorded; anything new fails the build. A scanner that cannot be pointed at
 itself is a scanner nobody should trust.

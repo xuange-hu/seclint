@@ -12,7 +12,7 @@ permanently.
 
 ## Hacker News — Show HN
 
-**Title:** Show HN: Seclint – eight config auditors that disagree in public
+**Title:** Show HN: Seclint – ten config auditors that disagree in public
 
 **URL:** https://github.com/xuange-hu/seclint
 
@@ -22,7 +22,7 @@ Every config linter I use answers "is this line bad". None of them answer the
 question I actually have when a report is 300 lines long: which of these findings
 would a *second, independent* parser also produce?
 
-So I wrote eight small single-purpose auditors — Dockerfile layers, docker
+So I wrote ten small single-purpose auditors — Dockerfile layers, docker
 compose, `.env`, sshd_config, crontab, TLS certs, secrets, running containers —
 and a dispatcher that runs them over one tree, merges their SARIF, and marks the
 findings where two engines hit the same file and line.
@@ -55,7 +55,7 @@ turn the gate on today, `--changed` for the fast path in CI.
 
 ## Reddit — r/devops
 
-**Title:** I merged eight config linters into one report that marks where two engines agree
+**Title:** I merged ten config linters into one report that marks where two engines agree
 
 I kept installing separate auditors for Dockerfile, compose, `.env`, sshd, cron
 and certs, and then reading six reports where every finding looked equally
@@ -85,7 +85,7 @@ https://github.com/xuange-hu/seclint
 **标题：** 把八个配置文件审计器合成一份报告：只在"两个引擎都指同一行"的地方加标记
 
 我原来为了审一个仓库要装六七个 linter，每个有自己的参数和输出格式，最后几百条
-finding 里分不清哪些是真问题。于是我没有写第九个 linter，而是写了一个分派器：
+finding 里分不清哪些是真问题。于是我停下「再写一个 linter」的冲动，写了一个分派器：
 按文件名决定该由谁审，全部跑完用 SARIF 收回来合成一份，并把"两个互不认识的引擎
 命中同一文件同一行"标成**互证**。
 
@@ -114,7 +114,7 @@ https://github.com/xuange-hu/seclint
 大纲（每节两三百字，配真实输出）：
 
 1. 问题：一条 300 行的扫描报告，人只读前 10 行。噪音不是数量问题，是可信度问题。
-2. 做法：不写第九个 linter，写分派器。8 个引擎、按文件名认领、SARIF 归并。
+2. 做法：不再堆 linter，写分派器。10 个引擎、按文件名认领、SARIF 归并。
 3. 互证怎么算：rule + 文件 + 行号，跨引擎才算；同引擎重复只去重，不互证。
 4. 行号为什么值得自己写解析器：`composelint` 那 300 行 YAML 子集，是为了让结论落在人能改的那一行。
 5. 踩过的三个真坑：`pip install` 一个不在 PyPI 的包；锚点继承导致误判干净；Windows cp1252 让 traceback 解码失败。
