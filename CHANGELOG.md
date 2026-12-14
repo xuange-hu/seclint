@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.13.0 — 2026-12-14
+
+- **`seclint.pyz`**: `tools/build_pyz.py` packs the dispatcher and the vendored
+  engines into one executable zipapp, published with every release. `python3
+  seclint.pyz scan .` works on a box with nothing installed, which is the one
+  channel that needs no PyPI token.
+- Inside the archive there is no `vendor/` directory to put on `PYTHONPATH`;
+  `runner._env` now points at `<archive>.pyz/vendor`, which zipimport resolves
+  as a directory. `doctor` reports all ten engines from inside the zip.
+- The zipapp deliberately does not bundle PyYAML, so `workflowlint` says
+  MISSING when it cannot import — printed, not hidden.
+- 63 tests, three of which build the archive and run it from `/`.
+
 ## 0.12.0 — 2026-12-14
 
 - **`seclint init`** writes `.github/workflows/seclint.yml` — checkout, the

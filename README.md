@@ -122,6 +122,18 @@ In CI, the action installs itself from its own checkout:
     fail-on: error
 ```
 
+**No install at all.** Every release carries `seclint.pyz`, the whole dispatcher
+in one file:
+
+```bash
+python3 seclint.pyz scan .
+```
+
+That archive carries the nine stdlib-only engines. `workflowlint` (the one that
+needs PyYAML) reports as `MISSING` in `seclint doctor` unless PyYAML is
+importable — the fact is printed rather than hidden, and the other nine still
+run.
+
 Or let it write that workflow for you:
 
 ```bash

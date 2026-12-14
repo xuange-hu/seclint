@@ -66,6 +66,31 @@ jobs:
           PYTHONPATH: src:vendor
         run: python -m seclint scan . --baseline .seclint-baseline.json --fail-on error
 
+  zipapp:
+    name: build the no-install zipapp
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build seclint.pyz
+        run: python tools/build_pyz.py
+
+      - name: Run it from outside the checkout
+        run: |
+          cd /tmp
+          cp "$GITHUB_WORKSPACE/dist/seclint.pyz" .
+          python seclint.pyz doctor
+          python seclint.pyz scan "$GITHUB_WORKSPACE/tests/fixtures" --fail-on none
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seclint.pyz
+          path: dist/seclint.pyz
+
   packaging:
     name: build and install the wheel
     runs-on: ubuntu-latest

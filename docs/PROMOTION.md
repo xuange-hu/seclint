@@ -94,6 +94,7 @@ $ seclint scan .
 59 findings (31 error, 9 warning, 19 note) · 28 corroborated · max error
 ```
 
+<!-- seclint: ignore-next-line db-password-assignment -- 文档里的示例口令，不是真凭据 -->
 一个例子：`.env` 里 `export DB_PASSWORD=hunter2`，envlint 说"这个键名不该有字面值"，
 secretsweep 说"这个值的熵像口令"，两条独立推理落在同一行——这种才值得先看。
 另外 `export` 前缀 docker compose 并不会剥掉，变量其实叫 `export DB_PASSWORD`，

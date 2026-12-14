@@ -30,18 +30,18 @@
       "message": "'actions/setup-python@v5' is pinned to a mutable ref"
     },
     {
+      "fingerprint": "164bb78b3b06938b",
+      "rule": "WF007",
+      "uri": ".github/workflows/ci.yml",
+      "level": "note",
+      "message": "'actions/upload-artifact@v4' is pinned to a mutable ref"
+    },
+    {
       "fingerprint": "79324c3f2b9603cc",
       "rule": "WF007",
       "uri": ".github/workflows/ci.yml",
       "level": "note",
       "message": "'github/codeql-action/upload-sarif@v3' is pinned to a mutable ref"
-    },
-    {
-      "fingerprint": "d494ca1870a2ec52",
-      "rule": "db-password-assignment",
-      "uri": "docs/PROMOTION.md",
-      "level": "warning",
-      "message": "Database password assignment (confidence=likely, entropy=3.45, masked=hunt**********nt); bucket:docs"
     },
     {
       "fingerprint": "5eba57c2b3d2bba8",
@@ -432,6 +432,13 @@
       "fingerprint": "27316a2b0a1059b7",
       "rule": "db-password-assignment",
       "uri": "tests/test_changed.py",
+      "level": "note",
+      "message": "Database password assignment (confidence=likely, entropy=2.95, masked=hunt***\\n); bucket:test"
+    },
+    {
+      "fingerprint": "169aa1a1bfdfce2f",
+      "rule": "db-password-assignment",
+      "uri": "tests/test_pyz.py",
       "level": "note",
       "message": "Database password assignment (confidence=likely, entropy=2.95, masked=hunt***\\n); bucket:test"
     },

@@ -34,18 +34,42 @@ class EngineRun:
         return self.run is not None and self.error is None
 
 
+def _bundle() -> Path | None:
+    """The ``.pyz`` we are running from, when we are running from one.
+
+    A zipapp puts this module at ``<archive>.pyz/seclint/runner.py``. There is no
+    directory to point ``PYTHONPATH`` at, but zipimport imports straight out of
+    the archive — so the archive itself is the path.
+    """
+    for parent in Path(__file__).resolve().parents:
+        if parent.suffix == ".pyz":
+            return parent
+    return None
+
+
 def repo_root() -> Path:
     """Repository root when running from a checkout, else the package directory."""
+    bundle = _bundle()
+    if bundle is not None:
+        return bundle
     return Path(__file__).resolve().parents[2]
 
 
 def _env() -> dict[str, str]:
-    """Subprocess environment: make the vendored engines importable from source."""
+    """Subprocess environment: make the vendored engines importable.
+
+    From a checkout that is ``vendor/``. Inside a zipapp the vendored packages
+    are members of the archive, and ``vendor`` does not exist as a directory —
+    so the archive path is what goes on ``PYTHONPATH``.
+    """
     env = os.environ.copy()
-    vendor = repo_root() / "vendor"
-    if vendor.is_dir():
+    bundle = _bundle()
+    # Inside the archive the engines live one level down; zipimport treats
+    # "archive.pyz/vendor" as a directory on sys.path, so that is the entry.
+    lookup = (bundle / "vendor") if bundle is not None else repo_root() / "vendor"
+    if bundle is not None or lookup.is_dir():  # inside a zip there is no is_dir()
         existing = env.get("PYTHONPATH", "")
-        env["PYTHONPATH"] = f"{vendor}{os.pathsep}{existing}" if existing else str(vendor)
+        env["PYTHONPATH"] = f"{lookup}{os.pathsep}{existing}" if existing else str(lookup)
     env.setdefault("PYTHONIOENCODING", "utf-8")
     env.setdefault("NO_COLOR", "1")
     return env
