@@ -12,7 +12,7 @@
 
 ```console
 $ seclint scan .
-seclint 0.10.0 · 10 engines · 8 files considered · 10 matched
+seclint 0.12.0 · 10 engines · 8 files considered · 10 matched
   secrets       3 files   4 findings
   dockerfile    1 files   6 findings
   container     2 files  10 findings

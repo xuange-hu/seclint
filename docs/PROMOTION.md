@@ -30,7 +30,7 @@ findings where two engines hit the same file and line.
 What that looks like on the fixtures:
 
 ```
-seclint 0.10.0 · 10 engines · 8 files considered · 10 matched
+seclint 0.12.0 · 10 engines · 8 files considered · 10 matched
 59 findings (31 error, 9 warning, 19 note) · 28 corroborated
 ```
 

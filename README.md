@@ -7,6 +7,8 @@
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![SARIF 2.1.0](https://img.shields.io/badge/output-SARIF%202.1.0-orange)](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html)
 
+![seclint: dispatch by file name, one process per engine, merge, corroborate](docs/img/fleet.svg)
+
 Your `Dockerfile`, your `sshd_config` and your `crontab` each deserve a specialist
 linter — and each already has one. What nobody has is the thing that runs them
 together and tells you **which findings two independent parsers agree on**.
@@ -15,7 +17,7 @@ together and tells you **which findings two independent parsers agree on**.
 
 ```console
 $ seclint scan .
-seclint 0.10.0 · 10 engines · 8 files considered · 10 matched
+seclint 0.12.0 · 10 engines · 8 files considered · 10 matched
   secrets       3 files   4 findings
   dockerfile    1 files   6 findings
   container     2 files  10 findings
