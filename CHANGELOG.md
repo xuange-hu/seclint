@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.0 — 2026-12-14
+
+- `seclint scan --changed` (and `--since REV`): only the paths git reports as
+  changed — the diff against HEAD, the index, and untracked files. A file that
+  was just created is the one worth scanning, and it appears in none of the
+  diffs without asking for it explicitly.
+- Tree-scoped engines are skipped in that mode and named on stderr, so a partial
+  scan cannot be mistaken for a full one.
+- 42 tests (was 38).
+
 ## 0.6.0 — 2026-12-14
 
 - `seclint diff OLD.sarif NEW.sarif` — what changed between two runs, with the

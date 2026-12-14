@@ -11,7 +11,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import baseline, diff, registry, report, runner
+from . import baseline, diff, discover, registry, report, runner
 from .__about__ import __version__
 from .discover import plan
 from .sarif import merge, relativize
@@ -55,7 +55,23 @@ def command_scan(args: argparse.Namespace) -> int:
         print(f"seclint: {exc.args[0]}", file=sys.stderr)
         return 2
 
-    buckets, considered = plan(roots, engines, args.exclude or ())
+    only_under = None
+    if args.changed or args.since:
+        changed = discover.changed_paths(roots[0], args.since)
+        if changed is None:
+            print("seclint: --changed needs a git repository (git diff failed)", file=sys.stderr)
+            return 2
+        only_under = {path.resolve() for path in changed}
+        tree_engines = [engine.name for engine in engines if engine.scope != "file"]
+        engines = tuple(engine for engine in engines if engine.scope == "file")
+        if tree_engines and not args.quiet:
+            print(
+                f"seclint: --changed restricts to file-scoped engines; skipped {', '.join(tree_engines)} "
+                f"(run without --changed for a full pass)",
+                file=sys.stderr,
+            )
+
+    buckets, considered = plan(roots, engines, args.exclude or (), only_under)
     matched = sum(len(files) for files in buckets.values())
     root = roots[0] if len(roots) == 1 else Path.cwd()
     root = root if root.is_dir() else root.parent
@@ -166,6 +182,9 @@ def build_parser() -> argparse.ArgumentParser:
     scan.add_argument("--exclude", action="append", default=[], metavar="SUBSTRING", help="skip paths containing this")
     scan.add_argument("--jobs", type=int, default=4, help="engines to run in parallel")
     scan.add_argument("--timeout", type=float, default=120.0, help="per-file timeout in seconds")
+    scan.add_argument("--changed", action="store_true",
+                      help="only files git reports as changed (uncommitted, staged and untracked)")
+    scan.add_argument("--since", metavar="REV", help="with --changed: diff against this revision instead of HEAD")
     scan.add_argument("--baseline", metavar="FILE", help="accept the findings recorded in this file and report only what is new")
     scan.add_argument("--write-baseline", metavar="FILE", help="record the current findings as accepted")
     scan.add_argument("-o", "--output", help="write the report to a file instead of stdout")

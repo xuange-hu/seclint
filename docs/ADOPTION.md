@@ -45,6 +45,15 @@ seclint scan . --baseline .seclint-baseline.json --fail-on error
 The fingerprint is `sha1(rule | uri | normalized message)`, with no line number,
 so moving code around does not resurrect a suppressed finding.
 
+## 3a. Keep the gate fast on a big repository
+
+```bash
+seclint scan . --changed --since origin/main --fail-on error
+```
+
+File-scoped engines only, on the paths the diff touched. Run the full scan on a
+schedule; run the fast one on every push.
+
 ## 3b. Prove that a refactor did not make it worse
 
 ```bash

@@ -155,6 +155,20 @@ file (`docklint`, `composelint`, `secretsweep`), and a `.env` is read by two
 the same line. That is what makes corroboration a measured fact rather than a
 promise.
 
+## Only the files this PR touched
+
+```bash
+seclint scan . --changed              # uncommitted + staged + untracked
+seclint scan . --changed --since origin/main
+```
+
+Six seconds is fine for a demo tree and not fine for a monorepo on every push.
+`--changed` asks git what moved — including files that are not tracked yet, which
+is where a freshly created `.env` lives — and hands the file-scoped engines only
+those paths. Tree-scoped engines (`secrets`, `container`) are skipped and said so
+in a line on stderr, because a partial tree scan that looks complete is worse
+than no scan.
+
 ## Did this change make it worse
 
 ```console

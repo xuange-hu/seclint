@@ -6,6 +6,7 @@ the relative paths, and hands each engine only the files it claims.
 
 from __future__ import annotations
 
+import subprocess
 from pathlib import Path
 from typing import Iterable
 
@@ -58,6 +59,40 @@ def walk(root: Path, excludes: Iterable[str] = ()) -> list[Path]:
     return found
 
 
+def changed_paths(root: Path, since: str | None = None) -> list[Path] | None:
+    """Paths git reports as changed, or ``None`` when this is not a repository.
+
+    Three sources, because a change means three different things to git: the diff
+    against a revision, the index, and files that are not tracked yet. A `.env`
+    somebody just created is exactly the file worth scanning, and it is in none
+    of the diffs.
+    """
+    root = root if root.is_dir() else root.parent
+    try:
+        top = subprocess.run(
+            ["git", "-C", str(root), "rev-parse", "--show-toplevel"], capture_output=True, text=True, timeout=30
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if top.returncode != 0:
+        return None
+    # git names files relative to the repository, not to the directory asked about.
+    repository = Path(top.stdout.strip())
+    commands = [["git", "-C", str(root), "diff", "--name-only", "--diff-filter=ACMR", since or "HEAD"]]
+    if since is None:
+        commands.append(["git", "-C", str(root), "ls-files", "--others", "--exclude-standard"])
+    names: set[str] = set()
+    for command in commands:
+        try:
+            result = subprocess.run(command, capture_output=True, text=True, timeout=30)
+        except (OSError, subprocess.TimeoutExpired):
+            return None
+        if result.returncode != 0:
+            return None
+        names.update(line.strip() for line in result.stdout.splitlines() if line.strip())
+    return [repository / name for name in sorted(names) if (repository / name).exists()]
+
+
 def relative(path: Path, root: Path) -> str:
     """Repository-relative POSIX path, which is what SARIF wants."""
     try:
@@ -67,7 +102,10 @@ def relative(path: Path, root: Path) -> str:
 
 
 def plan(
-    roots: Iterable[Path], engines: tuple[Engine, ...], excludes: Iterable[str] = ()
+    roots: Iterable[Path],
+    engines: tuple[Engine, ...],
+    excludes: Iterable[str] = (),
+    only_under: set[Path] | None = None,
 ) -> tuple[dict[str, list[Path]], int]:
     """Map ``engine.name`` to the files it should scan, and count files walked.
 
@@ -81,6 +119,8 @@ def plan(
             if path in seen:
                 continue
             seen.add(path)
+            if only_under is not None and path.resolve() not in only_under:
+                continue
             base = root if root.is_dir() else root.parent
             label = relative(path, base)
             for engine in engines:
