@@ -61,6 +61,13 @@ Six seconds for a repository whose whole point is being copy-pasted. Most of the
 volume is notes; the errors are literal database passwords and published ports,
 which is what that repository is full of by design — a demo, not a deployment.
 
+## It runs on itself
+
+`selfscan` in CI runs all eight engines over this repository and gates on a
+committed `.seclint-baseline.json`. The fixtures are deliberately broken and are
+recorded; anything new fails the build. A scanner that cannot be pointed at
+itself is a scanner nobody should trust.
+
 ## How this differs from the scanner you already run
 
 Checkov, Trivy and zizmor are better than this at what they do, and if one of

@@ -58,6 +58,11 @@ jobs:
           sarif_file: seclint.sarif
           category: seclint-fixtures
 
+      - name: Gate this repository against its own baseline
+        env:
+          PYTHONPATH: src:vendor
+        run: python -m seclint scan . --baseline .seclint-baseline.json --fail-on error
+
   packaging:
     name: build and install the wheel
     runs-on: ubuntu-latest

@@ -1,0 +1,747 @@
+{
+  "version": 1,
+  "accepted": [
+    {
+      "fingerprint": "5eba57c2b3d2bba8",
+      "rule": "ENV001",
+      "uri": "tests/fixtures/.env",
+      "level": "error",
+      "message": "`DB_PASSWORD` holds a literal secret; a .env is a file on disk and in every backup"
+    },
+    {
+      "fingerprint": "7ee6882849fe57f6",
+      "rule": "ENV002",
+      "uri": "tests/fixtures/.env",
+      "level": "warning",
+      "message": "`DB_PASSWORD` was already set on line 2; the last one wins and the first is dead weight"
+    },
+    {
+      "fingerprint": "595f82c0672e176b",
+      "rule": "ENV005",
+      "uri": "tests/fixtures/.env",
+      "level": "warning",
+      "message": "`SMTP_PASSWORD` is set to nothing; the app will usually fall back to a default or fail at boot"
+    },
+    {
+      "fingerprint": "ccb3c5db39a18d73",
+      "rule": "ENV008",
+      "uri": "tests/fixtures/.env",
+      "level": "note",
+      "message": "`DB_PASSWORD` uses the `export` prefix; docker compose and most dotenv loaders keep it as part of the key, so the variable is never found"
+    },
+    {
+      "fingerprint": "346a854cce5675b1",
+      "rule": "db-password-assignment",
+      "uri": "tests/fixtures/.env",
+      "level": "note",
+      "message": "Database password assignment (confidence=likely, entropy=2.81, masked=*******); bucket:test"
+    },
+    {
+      "fingerprint": "da70c6ccece303b3",
+      "rule": "DRL003",
+      "uri": "tests/fixtures/Dockerfile",
+      "level": "error",
+      "message": "final USER is `root`"
+    },
+    {
+      "fingerprint": "3201448cea3677ed",
+      "rule": "DRL008",
+      "uri": "tests/fixtures/Dockerfile",
+      "level": "error",
+      "message": "a downloaded script is piped directly into an interpreter"
+    },
+    {
+      "fingerprint": "303400a3d79ad9d6",
+      "rule": "DRL012",
+      "uri": "tests/fixtures/Dockerfile",
+      "level": "error",
+      "message": "ENV DB_PASSWORD holds a literal value that will be visible in the image config"
+    },
+    {
+      "fingerprint": "1efc5d64dc849a7d",
+      "rule": "LYR104",
+      "uri": "tests/fixtures/Dockerfile",
+      "level": "warning",
+      "message": "switches to 'root'."
+    },
+    {
+      "fingerprint": "4ec287ca88601ce5",
+      "rule": "LYR106",
+      "uri": "tests/fixtures/Dockerfile",
+      "level": "note",
+      "message": "no HEALTHCHECK; an orchestrator cannot tell a wedged process from a healthy one."
+    },
+    {
+      "fingerprint": "c2cc635ed51011e0",
+      "rule": "LYR301",
+      "uri": "tests/fixtures/Dockerfile",
+      "level": "error",
+      "message": "remote content is piped straight into a shell."
+    },
+    {
+      "fingerprint": "1086b6e12140e1df",
+      "rule": "LYR401",
+      "uri": "tests/fixtures/Dockerfile",
+      "level": "error",
+      "message": "'DB_PASSWORD' holds credential material by its name."
+    },
+    {
+      "fingerprint": "dae6b3b97c548201",
+      "rule": "LYR503",
+      "uri": "tests/fixtures/Dockerfile",
+      "level": "note",
+      "message": "no WORKDIR; commands run wherever the base image left them."
+    },
+    {
+      "fingerprint": "704d1656ce0d9d5a",
+      "rule": "LYR605",
+      "uri": "tests/fixtures/Dockerfile",
+      "level": "note",
+      "message": "no labels, so the image carries no provenance."
+    },
+    {
+      "fingerprint": "c6522d7eadad56f3",
+      "rule": "db-password-assignment",
+      "uri": "tests/fixtures/Dockerfile",
+      "level": "note",
+      "message": "Database password assignment (confidence=likely, entropy=3.68, masked=Sup3************rd); bucket:test"
+    },
+    {
+      "fingerprint": "2cac8a3aa5d7fb2f",
+      "rule": "CRN010",
+      "uri": "tests/fixtures/crontab",
+      "level": "error",
+      "message": "command 'chmod' is resolved against cron's PATH, not a known directory"
+    },
+    {
+      "fingerprint": "f2f1b0e0c99a88a1",
+      "rule": "CRN010",
+      "uri": "tests/fixtures/crontab",
+      "level": "error",
+      "message": "command 'root' is resolved against cron's PATH, not a known directory"
+    },
+    {
+      "fingerprint": "1c2599838a7b69fb",
+      "rule": "CRN015",
+      "uri": "tests/fixtures/crontab",
+      "level": "error",
+      "message": "remote content is executed without being checked first"
+    },
+    {
+      "fingerprint": "117e26dfeaefd7e2",
+      "rule": "CRN019",
+      "uri": "tests/fixtures/crontab",
+      "level": "note",
+      "message": "stdout and stderr go nowhere, so failures leave no record"
+    },
+    {
+      "fingerprint": "f60a0fec0fc3097a",
+      "rule": "CRN023",
+      "uri": "tests/fixtures/crontab",
+      "level": "warning",
+      "message": "runs every minute"
+    },
+    {
+      "fingerprint": "c2ba153d9254db6d",
+      "rule": "CRN052",
+      "uri": "tests/fixtures/crontab",
+      "level": "warning",
+      "message": "can fire in the same minute as line 3 (*/5 * * * *)"
+    },
+    {
+      "fingerprint": "0c26a44198e34b99",
+      "rule": "CRN054",
+      "uri": "tests/fixtures/crontab",
+      "level": "error",
+      "message": "fires every minute with nothing preventing a second copy"
+    },
+    {
+      "fingerprint": "569accc3b22a34b6",
+      "rule": "CMP001",
+      "uri": "tests/fixtures/docker-compose.yml",
+      "level": "error",
+      "message": "`privileged: true` gives the container every capability and every host device; escaping it is one `mount` away."
+    },
+    {
+      "fingerprint": "a27e64bb47b6d287",
+      "rule": "CMP002",
+      "uri": "tests/fixtures/docker-compose.yml",
+      "level": "error",
+      "message": "the host runtime socket is mounted (/var/run/docker.sock); whoever controls this container controls the host daemon."
+    },
+    {
+      "fingerprint": "153b0c9b7d7db5cd",
+      "rule": "CMP007",
+      "uri": "tests/fixtures/docker-compose.yml",
+      "level": "warning",
+      "message": "without `no-new-privileges:true`, a setuid binary inside the image can raise privileges after the process dropped them."
+    },
+    {
+      "fingerprint": "54ad523130a8833d",
+      "rule": "CMP008",
+      "uri": "tests/fixtures/docker-compose.yml",
+      "level": "warning",
+      "message": "image `ghcr.io/acme/api` is not pinned to a version; the bytes you reviewed are not the bytes that will run next week."
+    },
+    {
+      "fingerprint": "bf61f48f834db6e0",
+      "rule": "CMP009",
+      "uri": "tests/fixtures/docker-compose.yml",
+      "level": "error",
+      "message": "`DB_PASSWORD` holds a literal secret in the compose file; it lands in image config, in `docker inspect`, and in the git history."
+    },
+    {
+      "fingerprint": "d4974fcac39d3c55",
+      "rule": "CMP012",
+      "uri": "tests/fixtures/docker-compose.yml",
+      "level": "note",
+      "message": "no `user:` — the uid is whatever the image defaults to, so the answer changes silently when the tag does."
+    },
+    {
+      "fingerprint": "945d51554102992a",
+      "rule": "CMP013",
+      "uri": "tests/fixtures/docker-compose.yml",
+      "level": "note",
+      "message": "no healthcheck; a wedged process and a working one look identical to the orchestrator."
+    },
+    {
+      "fingerprint": "2c750d6c9a555685",
+      "rule": "CMP014",
+      "uri": "tests/fixtures/docker-compose.yml",
+      "level": "note",
+      "message": "the container filesystem is writable, so a compromised process can drop a payload on disk."
+    },
+    {
+      "fingerprint": "ed6fe462269f06b2",
+      "rule": "DRC001",
+      "uri": "tests/fixtures/docker-compose.yml",
+      "level": "error",
+      "message": "service `api` is privileged: all capabilities and host devices"
+    },
+    {
+      "fingerprint": "c25d5ad43c4f76a4",
+      "rule": "DRC004",
+      "uri": "tests/fixtures/docker-compose.yml",
+      "level": "error",
+      "message": "service `api` mounts the Docker socket; that is root on the host"
+    },
+    {
+      "fingerprint": "20eabdb21b707de0",
+      "rule": "DRC006",
+      "uri": "tests/fixtures/docker-compose.yml",
+      "level": "note",
+      "message": "service `api` does not set no-new-privileges"
+    },
+    {
+      "fingerprint": "1a680413c8035476",
+      "rule": "DRC007",
+      "uri": "tests/fixtures/docker-compose.yml",
+      "level": "error",
+      "message": "service `api` sets DB_PASSWORD to a literal value"
+    },
+    {
+      "fingerprint": "18c5c31858711cef",
+      "rule": "DRC009",
+      "uri": "tests/fixtures/docker-compose.yml",
+      "level": "note",
+      "message": "service `api` uses `ghcr.io/acme/api` with no tag, which means :latest"
+    },
+    {
+      "fingerprint": "26279bdaa42199b8",
+      "rule": "DRC010",
+      "uri": "tests/fixtures/docker-compose.yml",
+      "level": "note",
+      "message": "service `api` has a writable root filesystem"
+    },
+    {
+      "fingerprint": "15201ff4ffc1a946",
+      "rule": "DRC011",
+      "uri": "tests/fixtures/docker-compose.yml",
+      "level": "note",
+      "message": "service `api` has no restart policy"
+    },
+    {
+      "fingerprint": "1fb1d1f5e4de5cf0",
+      "rule": "db-password-assignment",
+      "uri": "tests/fixtures/docker-compose.yml",
+      "level": "note",
+      "message": "Database password assignment (confidence=likely, entropy=3.68, masked=Sup3************rd); bucket:test"
+    },
+    {
+      "fingerprint": "e3d3405cfe43e11f",
+      "rule": "TLS023",
+      "uri": "tests/fixtures/leaf.pem",
+      "level": "note",
+      "message": "The certificate is valid for more than 398 days: 3650 days, the public CA limit is 398"
+    },
+    {
+      "fingerprint": "aa5cc8a4b7dddf2c",
+      "rule": "TLS026",
+      "uri": "tests/fixtures/leaf.pem",
+      "level": "error",
+      "message": "The certificate has no subjectAltName: no subjectAltName; commonName=fixture.local"
+    },
+    {
+      "fingerprint": "3faecfb1cf68fd47",
+      "rule": "TLS029",
+      "uri": "tests/fixtures/leaf.pem",
+      "level": "error",
+      "message": "The certificate is self-signed: issuer == subject == CN=fixture.local"
+    },
+    {
+      "fingerprint": "e58be126425fcab7",
+      "rule": "TLS036",
+      "uri": "tests/fixtures/leaf.pem",
+      "level": "error",
+      "message": "The leaf certificate is marked as a CA: basicConstraints CA:TRUE (pathlen=None)"
+    },
+    {
+      "fingerprint": "ff10c92d776197f3",
+      "rule": "SHD001",
+      "uri": "tests/fixtures/sshd_config",
+      "level": "error",
+      "message": "root can log in over SSH with any method, including a password"
+    },
+    {
+      "fingerprint": "68bef210883e661d",
+      "rule": "SHD002",
+      "uri": "tests/fixtures/sshd_config",
+      "level": "error",
+      "message": "accounts with empty passwords may log in over SSH"
+    },
+    {
+      "fingerprint": "0febae1a5f7a0462",
+      "rule": "SHD006",
+      "uri": "tests/fixtures/sshd_config",
+      "level": "error",
+      "message": "password authentication is enabled globally"
+    },
+    {
+      "fingerprint": "afc7c070335260c0",
+      "rule": "SHD026",
+      "uri": "tests/fixtures/sshd_config",
+      "level": "warning",
+      "message": "X11 forwarding is enabled globally"
+    },
+    {
+      "fingerprint": "a001caf4a3c9e45d",
+      "rule": "SHD050",
+      "uri": "tests/fixtures/sshd_config",
+      "level": "error",
+      "message": "main scope: root can log in with a password"
+    },
+    {
+      "fingerprint": "b0243f3b763ee93a",
+      "rule": "SHD070",
+      "uri": "tests/fixtures/sshd_config",
+      "level": "warning",
+      "message": "no AllowUsers/AllowGroups/DenyUsers/DenyGroups -- every account may authenticate"
+    },
+    {
+      "fingerprint": "27316a2b0a1059b7",
+      "rule": "db-password-assignment",
+      "uri": "tests/test_changed.py",
+      "level": "note",
+      "message": "Database password assignment (confidence=likely, entropy=2.95, masked=hunt***\\n); bucket:test"
+    },
+    {
+      "fingerprint": "296ebdc339efb6d6",
+      "rule": "TLS022",
+      "uri": "vendor/tlslint/data/demo/caleaf.pem",
+      "level": "warning",
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+    },
+    {
+      "fingerprint": "932c90a9490c72c2",
+      "rule": "TLS032",
+      "uri": "vendor/tlslint/data/demo/caleaf.pem",
+      "level": "note",
+      "message": "No OCSP responder is advertised: no OCSP responder in authorityInfoAccess"
+    },
+    {
+      "fingerprint": "cdadef1d762dfcb1",
+      "rule": "TLS033",
+      "uri": "vendor/tlslint/data/demo/caleaf.pem",
+      "level": "note",
+      "message": "No CRL distribution point is advertised: no crlDistributionPoints"
+    },
+    {
+      "fingerprint": "6527fa43c42918b3",
+      "rule": "TLS034",
+      "uri": "vendor/tlslint/data/demo/caleaf.pem",
+      "level": "warning",
+      "message": "keyUsage does not allow the certificate to be a TLS server: keyUsage=keyCertSign,cRLSign"
+    },
+    {
+      "fingerprint": "0cdb752ecf74e074",
+      "rule": "TLS036",
+      "uri": "vendor/tlslint/data/demo/caleaf.pem",
+      "level": "error",
+      "message": "The leaf certificate is marked as a CA: basicConstraints CA:TRUE (pathlen=0)"
+    },
+    {
+      "fingerprint": "650c1b4fae7e3dc0",
+      "rule": "TLS022",
+      "uri": "vendor/tlslint/data/demo/clientauth.pem",
+      "level": "warning",
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+    },
+    {
+      "fingerprint": "f6805dfb7762d845",
+      "rule": "TLS032",
+      "uri": "vendor/tlslint/data/demo/clientauth.pem",
+      "level": "note",
+      "message": "No OCSP responder is advertised: no OCSP responder in authorityInfoAccess"
+    },
+    {
+      "fingerprint": "8744c72b4b571516",
+      "rule": "TLS033",
+      "uri": "vendor/tlslint/data/demo/clientauth.pem",
+      "level": "note",
+      "message": "No CRL distribution point is advertised: no crlDistributionPoints"
+    },
+    {
+      "fingerprint": "0a6e913e6b81db7c",
+      "rule": "TLS035",
+      "uri": "vendor/tlslint/data/demo/clientauth.pem",
+      "level": "warning",
+      "message": "extendedKeyUsage does not include serverAuth: extendedKeyUsage=clientAuth"
+    },
+    {
+      "fingerprint": "ab9b1e9068f87e4c",
+      "rule": "TLS040",
+      "uri": "vendor/tlslint/data/demo/clientauth.pem",
+      "level": "note",
+      "message": "The commonName is not also in subjectAltName: CN=clientauth.example.com is not among client.example.com"
+    },
+    {
+      "fingerprint": "8295157d10512fd7",
+      "rule": "TLS022",
+      "uri": "vendor/tlslint/data/demo/cnonly.pem",
+      "level": "warning",
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+    },
+    {
+      "fingerprint": "d5d6ecc37b4b85db",
+      "rule": "TLS026",
+      "uri": "vendor/tlslint/data/demo/cnonly.pem",
+      "level": "error",
+      "message": "The certificate has no subjectAltName: no subjectAltName; commonName=cnonly.example.com"
+    },
+    {
+      "fingerprint": "77df7e0cbca87d26",
+      "rule": "TLS022",
+      "uri": "vendor/tlslint/data/demo/cnsplit.pem",
+      "level": "warning",
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+    },
+    {
+      "fingerprint": "f41e902e22a316cd",
+      "rule": "TLS040",
+      "uri": "vendor/tlslint/data/demo/cnsplit.pem",
+      "level": "note",
+      "message": "The commonName is not also in subjectAltName: CN=cnsplit.example.com is not among other.example.com"
+    },
+    {
+      "fingerprint": "510c3ab862a9de4c",
+      "rule": "TLS022",
+      "uri": "vendor/tlslint/data/demo/dup.pem",
+      "level": "warning",
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+    },
+    {
+      "fingerprint": "9c5c9d0eae769c50",
+      "rule": "TLS037",
+      "uri": "vendor/tlslint/data/demo/dup.pem",
+      "level": "note",
+      "message": "subjectAltName contains a duplicate name: dNSName=dup.example.com appears more than once"
+    },
+    {
+      "fingerprint": "afd8b1ae592d1b43",
+      "rule": "TLS022",
+      "uri": "vendor/tlslint/data/demo/ec256k1.pem",
+      "level": "warning",
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+    },
+    {
+      "fingerprint": "784136cf5cab8be4",
+      "rule": "TLS039",
+      "uri": "vendor/tlslint/data/demo/ec256k1.pem",
+      "level": "note",
+      "message": "The key uses a curve no public CA will issue on: curve secp256k1"
+    },
+    {
+      "fingerprint": "a8173f40bfddac27",
+      "rule": "TLS040",
+      "uri": "vendor/tlslint/data/demo/ec256k1.pem",
+      "level": "note",
+      "message": "The commonName is not also in subjectAltName: CN=ec256k1.example.com is not among good.example.com, www.good.example.com"
+    },
+    {
+      "fingerprint": "a30a013b179ec63c",
+      "rule": "TLS020",
+      "uri": "vendor/tlslint/data/demo/expired.pem",
+      "level": "error",
+      "message": "The certificate has expired: notAfter=200201000000Z (2020-02-01T00:00:00+00:00), 2509 days ago"
+    },
+    {
+      "fingerprint": "cac501faef07ecb5",
+      "rule": "TLS040",
+      "uri": "vendor/tlslint/data/demo/expired.pem",
+      "level": "note",
+      "message": "The commonName is not also in subjectAltName: CN=expired.example.com is not among good.example.com, www.good.example.com"
+    },
+    {
+      "fingerprint": "2089cf5c123d0c5d",
+      "rule": "TLS022",
+      "uri": "vendor/tlslint/data/demo/good.pem",
+      "level": "warning",
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+    },
+    {
+      "fingerprint": "830de8e6b01cb45f",
+      "rule": "TLS022",
+      "uri": "vendor/tlslint/data/demo/ku.pem",
+      "level": "warning",
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+    },
+    {
+      "fingerprint": "36d16bd7b6f27936",
+      "rule": "TLS034",
+      "uri": "vendor/tlslint/data/demo/ku.pem",
+      "level": "warning",
+      "message": "keyUsage does not allow the certificate to be a TLS server: keyUsage=keyCertSign"
+    },
+    {
+      "fingerprint": "d460fbccfeaf98c0",
+      "rule": "TLS023",
+      "uri": "vendor/tlslint/data/demo/long.pem",
+      "level": "note",
+      "message": "The certificate is valid for more than 398 days: 730 days, the public CA limit is 398"
+    },
+    {
+      "fingerprint": "a8d9cd4149177e61",
+      "rule": "TLS040",
+      "uri": "vendor/tlslint/data/demo/long.pem",
+      "level": "note",
+      "message": "The commonName is not also in subjectAltName: CN=long.example.com is not among good.example.com, www.good.example.com"
+    },
+    {
+      "fingerprint": "cf6d02dcb32dd9f7",
+      "rule": "TLS022",
+      "uri": "vendor/tlslint/data/demo/mismatch.pem",
+      "level": "warning",
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+    },
+    {
+      "fingerprint": "1d20e4ec624f7fc2",
+      "rule": "TLS038",
+      "uri": "vendor/tlslint/data/demo/mismatch.pem",
+      "level": "error",
+      "message": "The two copies of the signature algorithm disagree: tbsCertificate.signature=sha384WithRSAEncryption but Certificate.signatureAlgorithm=sha256WithRSAEncryption"
+    },
+    {
+      "fingerprint": "529e6bfb2fa78442",
+      "rule": "TLS022",
+      "uri": "vendor/tlslint/data/demo/noaia.pem",
+      "level": "warning",
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+    },
+    {
+      "fingerprint": "5f0dc85974228e3d",
+      "rule": "TLS032",
+      "uri": "vendor/tlslint/data/demo/noaia.pem",
+      "level": "note",
+      "message": "No OCSP responder is advertised: no OCSP responder in authorityInfoAccess"
+    },
+    {
+      "fingerprint": "778405b852cddbd4",
+      "rule": "TLS033",
+      "uri": "vendor/tlslint/data/demo/noaia.pem",
+      "level": "note",
+      "message": "No CRL distribution point is advertised: no crlDistributionPoints"
+    },
+    {
+      "fingerprint": "7b7cb161367772cd",
+      "rule": "TLS021",
+      "uri": "vendor/tlslint/data/demo/notyet.pem",
+      "level": "error",
+      "message": "The certificate is not valid yet: notBefore=20990101000000Z (2099-01-01T00:00:00+00:00) is in the future"
+    },
+    {
+      "fingerprint": "0ce338051e10225e",
+      "rule": "TLS040",
+      "uri": "vendor/tlslint/data/demo/notyet.pem",
+      "level": "note",
+      "message": "The commonName is not also in subjectAltName: CN=notyet.example.com is not among good.example.com, www.good.example.com"
+    },
+    {
+      "fingerprint": "2834230b0b385d44",
+      "rule": "TLS022",
+      "uri": "vendor/tlslint/data/demo/rsa1024.pem",
+      "level": "warning",
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+    },
+    {
+      "fingerprint": "459e7a598e4b85b6",
+      "rule": "TLS025",
+      "uri": "vendor/tlslint/data/demo/rsa1024.pem",
+      "level": "error",
+      "message": "The public key is too small: rsa 1024 bits, minimum is 2048"
+    },
+    {
+      "fingerprint": "fc67be9db9751952",
+      "rule": "TLS040",
+      "uri": "vendor/tlslint/data/demo/rsa1024.pem",
+      "level": "note",
+      "message": "The commonName is not also in subjectAltName: CN=rsa1024.example.com is not among good.example.com, www.good.example.com"
+    },
+    {
+      "fingerprint": "e4d27ba2a7da0e92",
+      "rule": "TLS022",
+      "uri": "vendor/tlslint/data/demo/selfsigned.pem",
+      "level": "warning",
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+    },
+    {
+      "fingerprint": "6f77e4077e6e2a4c",
+      "rule": "TLS029",
+      "uri": "vendor/tlslint/data/demo/selfsigned.pem",
+      "level": "error",
+      "message": "The certificate is self-signed: issuer == subject == C=US,O=tlslint,CN=selfsigned.example.com"
+    },
+    {
+      "fingerprint": "6edf01b1fcb1d84e",
+      "rule": "TLS022",
+      "uri": "vendor/tlslint/data/demo/sha1.pem",
+      "level": "warning",
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+    },
+    {
+      "fingerprint": "f10f95f9488f9682",
+      "rule": "TLS024",
+      "uri": "vendor/tlslint/data/demo/sha1.pem",
+      "level": "error",
+      "message": "The certificate is signed with SHA-1: sha1WithRSAEncryption (digest sha1)"
+    },
+    {
+      "fingerprint": "0f72067536bfe867",
+      "rule": "TLS040",
+      "uri": "vendor/tlslint/data/demo/sha1.pem",
+      "level": "note",
+      "message": "The commonName is not also in subjectAltName: CN=sha1.example.com is not among good.example.com, www.good.example.com"
+    },
+    {
+      "fingerprint": "af65af3790104cd8",
+      "rule": "TLS020",
+      "uri": "vendor/tlslint/data/demo/soon.pem",
+      "level": "error",
+      "message": "The certificate has expired: notAfter=260626000000Z (2026-06-26T00:00:00+00:00), 172 days ago"
+    },
+    {
+      "fingerprint": "de4051ad58fb9178",
+      "rule": "TLS040",
+      "uri": "vendor/tlslint/data/demo/soon.pem",
+      "level": "note",
+      "message": "The commonName is not also in subjectAltName: CN=soon.example.com is not among good.example.com, www.good.example.com"
+    },
+    {
+      "fingerprint": "65133a6caa2199d5",
+      "rule": "TLS022",
+      "uri": "vendor/tlslint/data/demo/wildcard.pem",
+      "level": "warning",
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+    },
+    {
+      "fingerprint": "b4a2f42e1ce68f52",
+      "rule": "TLS028",
+      "uri": "vendor/tlslint/data/demo/wildcard.pem",
+      "level": "note",
+      "message": "The certificate carries a wildcard name: *.example.com"
+    },
+    {
+      "fingerprint": "e99f271ec27b4d71",
+      "rule": "TLS032",
+      "uri": "vendor/tlslint/data/demo/wildcard.pem",
+      "level": "note",
+      "message": "No OCSP responder is advertised: no OCSP responder in authorityInfoAccess"
+    },
+    {
+      "fingerprint": "9c35721f371bec89",
+      "rule": "TLS033",
+      "uri": "vendor/tlslint/data/demo/wildcard.pem",
+      "level": "note",
+      "message": "No CRL distribution point is advertised: no crlDistributionPoints"
+    },
+    {
+      "fingerprint": "31680fa33afacfdc",
+      "rule": "TLS040",
+      "uri": "vendor/tlslint/data/demo/wildcard.pem",
+      "level": "note",
+      "message": "The commonName is not also in subjectAltName: CN=wildcard.example.com is not among *.example.com"
+    },
+    {
+      "fingerprint": "057e7c84fbc57493",
+      "rule": "TLS023",
+      "uri": "vendor/tlslint/data/lab.pem",
+      "level": "note",
+      "message": "The certificate is valid for more than 398 days: 3652 days, the public CA limit is 398"
+    },
+    {
+      "fingerprint": "fa3c09132e8361bd",
+      "rule": "TLS028",
+      "uri": "vendor/tlslint/data/lab.pem",
+      "level": "note",
+      "message": "The certificate carries a wildcard name: *.localhost"
+    },
+    {
+      "fingerprint": "4beaf1b87d2398d9",
+      "rule": "TLS029",
+      "uri": "vendor/tlslint/data/lab.pem",
+      "level": "error",
+      "message": "The certificate is self-signed: issuer == subject == C=US,O=tlslint,CN=localhost"
+    },
+    {
+      "fingerprint": "df0ae05cc38f567b",
+      "rule": "TLS023",
+      "uri": "vendor/tlslint/data/mismatched.pem",
+      "level": "note",
+      "message": "The certificate is valid for more than 398 days: 3652 days, the public CA limit is 398"
+    },
+    {
+      "fingerprint": "116322947c247fb0",
+      "rule": "TLS026",
+      "uri": "vendor/tlslint/data/mismatched.pem",
+      "level": "error",
+      "message": "The certificate has no subjectAltName: no subjectAltName; commonName=tlslint test CA"
+    },
+    {
+      "fingerprint": "59bf748b7bc7ad65",
+      "rule": "TLS028",
+      "uri": "vendor/tlslint/data/mismatched.pem",
+      "level": "note",
+      "message": "The certificate carries a wildcard name: *.localhost"
+    },
+    {
+      "fingerprint": "f5cc54e666eb5f2a",
+      "rule": "TLS029",
+      "uri": "vendor/tlslint/data/mismatched.pem",
+      "level": "error",
+      "message": "The certificate is self-signed: issuer == subject == C=US,O=tlslint,CN=localhost"
+    },
+    {
+      "fingerprint": "c0537d0ac8f1fd9e",
+      "rule": "TLS034",
+      "uri": "vendor/tlslint/data/mismatched.pem",
+      "level": "warning",
+      "message": "keyUsage does not allow the certificate to be a TLS server: keyUsage=keyCertSign,cRLSign"
+    },
+    {
+      "fingerprint": "4b90365880cb61fc",
+      "rule": "TLS036",
+      "uri": "vendor/tlslint/data/mismatched.pem",
+      "level": "error",
+      "message": "The leaf certificate is marked as a CA: basicConstraints CA:TRUE (pathlen=None)"
+    }
+  ]
+}
