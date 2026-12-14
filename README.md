@@ -15,7 +15,7 @@ together and tells you **which findings two independent parsers agree on**.
 
 ```console
 $ seclint scan .
-seclint 0.5.0 · 8 engines · 6 files considered · 8 matched
+seclint 0.9.0 · 9 engines · 7 files considered · 9 matched
   secrets       3 files   4 findings
   dockerfile    1 files   6 findings
   container     2 files  10 findings
@@ -38,7 +38,7 @@ tests/fixtures/docker-compose.yml
      8  E  CMP009   `DB_PASSWORD` holds a literal secret in the compose file ▲ [compose]
      8  N  db-password-assignment  Database password assignment (entropy=3.68) ▲ [secrets]
 
-50 findings (24 error, 9 warning, 17 note) · 28 corroborated · max error
+55 findings (29 error, 9 warning, 17 note) · 28 corroborated · max error
 ```
 
 `▲` means **corroborated**: engines that share no code, no parser and no rule
@@ -149,9 +149,10 @@ scanning nothing).
 | `env` | [envlint](https://github.com/xuange-hu/envlint) | `.env`, `.env.*` | per file |
 | `tls` | [tlslint](https://github.com/xuange-hu/tlslint) | `*.pem`, `*.crt`, `*.der` | per file |
 | `sshd` | [sshdguard](https://github.com/xuange-hu/sshdguard) | `sshd_config` and friends | per file |
+| `sudo` | [sudolint](https://github.com/xuange-hu/sudolint) | `sudoers`, `/etc/sudoers.d/*` | per file |
 | `cron` | [cronlint](https://github.com/xuange-hu/cronlint) | `crontab`, `/etc/cron.d/*` | per file |
 
-Eight shipped, more in [docs/ROADMAP.md](docs/ROADMAP.md). Adding one is a copy of
+Nine shipped, more in [docs/ROADMAP.md](docs/ROADMAP.md). Adding one is a copy of
 the package into `vendor/` plus one row in `registry.py` — see
 [docs/engines.md](docs/engines.md).
 
@@ -236,7 +237,7 @@ indistinguishable from "forgotten" a month later.
 The part that matters more than the feature: **suppression is never silent**.
 
 ```text
-50 findings (24 error, 9 warning, 17 note) · 28 corroborated · max error
+55 findings (29 error, 9 warning, 17 note) · 28 corroborated · max error
 2 suppressed by inline directives (3 found, 2 unused, 1 without a reason)
 ```
 

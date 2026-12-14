@@ -30,8 +30,8 @@ findings where two engines hit the same file and line.
 What that looks like on the fixtures:
 
 ```
-seclint 0.7.0 · 8 engines · 6 files considered · 8 matched
-50 findings (24 error, 9 warning, 17 note) · 28 corroborated
+seclint 0.9.0 · 9 engines · 7 files considered · 9 matched
+55 findings (29 error, 9 warning, 17 note) · 28 corroborated
 ```
 
 The corroborated column is the whole point. `layerlint`, `docklint` and the
@@ -65,7 +65,7 @@ engines independently produce on the same line.
 
 ```
 $ seclint scan .
-50 findings (24 error, 9 warning, 17 note) · 28 corroborated · max error
+55 findings (29 error, 9 warning, 17 note) · 28 corroborated · max error
 ```
 
 Practical bits: zero dependencies, works on Windows/macOS/Linux, `--baseline`
@@ -91,7 +91,7 @@ finding 里分不清哪些是真问题。于是我没有写第九个 linter，�
 
 ```
 $ seclint scan .
-50 findings (24 error, 9 warning, 17 note) · 28 corroborated · max error
+55 findings (29 error, 9 warning, 17 note) · 28 corroborated · max error
 ```
 
 一个例子：`.env` 里 `export DB_PASSWORD=hunter2`，envlint 说"这个键名不该有字面值"，

@@ -1,0 +1,4 @@
+# 夹具：三行都是真实世界里见过的最坏写法
+root ALL=(ALL) NOPASSWD: ALL
+%sudo ALL=(ALL) ALL
+deploy ALL=(root) NOPASSWD: /usr/bin/systemctl restart app-*

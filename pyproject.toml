@@ -45,4 +45,4 @@ package-dir = { "" = "src" }
 
 [tool.setuptools.packages.find]
 where = ["src", "vendor"]
-include = ["seclint*", "layerlint*", "docklint*", "composelint*", "secretsweep*", "sshdguard*", "cronlint*", "tlslint*", "envlint*"]
+include = ["seclint*", "layerlint*", "docklint*", "composelint*", "secretsweep*", "sshdguard*", "cronlint*", "tlslint*", "envlint*", "sudolint*"]

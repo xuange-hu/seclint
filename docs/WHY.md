@@ -17,7 +17,7 @@ and merge the results.
 
 ```console
 $ seclint scan .
-seclint 0.5.0 · 8 engines · 6 files considered · 8 matched
+seclint 0.9.0 · 9 engines · 7 files considered · 9 matched
   secrets       2 files   2 findings
   dockerfile    1 files   6 findings
   container     2 files  10 findings

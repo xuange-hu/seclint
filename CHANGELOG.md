@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.0 — 2026-12-14
+
+- **Ninth engine: sudolint** (`sudoers`, `/etc/sudoers.d/*`, `*sudoers`). The one
+  file where a single word turns "ask for a password" into "no password ever":
+  `NOPASSWD: ALL`, `(root) NOPASSWD:` over a wildcard path, `%sudo ALL=(ALL) ALL`.
+  Fixtures now carry a three-line sudoers file, so the scan is 55 findings over
+  7 files (was 50/6).
+- Vendoring is still a copy of the package plus one registry row; nothing in the
+  dispatcher knows sudolint exists.
+- 52 tests (unchanged: the suite asserts behaviour, not engine count — except
+  the one place that lists engines, which now includes `sudo`).
+
 ## 0.8.1 — 2026-12-14
 
 - Directives take an optional reason: `# seclint: ignore ENV001 -- vendor sample,

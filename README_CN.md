@@ -12,7 +12,7 @@
 
 ```console
 $ seclint scan .
-seclint 0.5.0 · 8 engines · 6 files considered · 8 matched
+seclint 0.9.0 · 9 engines · 7 files considered · 9 matched
   secrets       3 files   4 findings
   dockerfile    1 files   6 findings
   container     2 files  10 findings
@@ -35,7 +35,7 @@ tests/fixtures/docker-compose.yml
      8  E  CMP009   `DB_PASSWORD` holds a literal secret in the compose file ▲ [compose]
      8  N  db-password-assignment  Database password assignment (entropy=3.68) ▲ [secrets]
 
-50 findings (24 error, 9 warning, 17 note) · 28 corroborated · max error
+55 findings (29 error, 9 warning, 17 note) · 28 corroborated · max error
 ```
 
 `▲` 表示**互证（corroborated）**：不共享任何代码、解析器和规则表的引擎，指向了同一个字节
@@ -89,6 +89,7 @@ seclint mcp                                      # stdio 上的 MCP server
 | `env` | envlint | `.env`、`.env.*` | 单文件 |
 | `tls` | tlslint | `*.pem`、`*.crt`、`*.der` | 单文件 |
 | `sshd` | sshdguard | `sshd_config` 及其变体 | 单文件 |
+| `sudo` | [sudolint](https://github.com/xuange-hu/sudolint) | `sudoers`、`/etc/sudoers.d/*` | 单文件 |
 | `cron` | cronlint | `crontab`、`/etc/cron.d/*` | 单文件 |
 
 已接入 8 个，路线见 [docs/ROADMAP.md](docs/ROADMAP.md)。新增一个引擎 = 把包复制进

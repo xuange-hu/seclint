@@ -345,6 +345,27 @@
       "message": "no AllowUsers/AllowGroups/DenyUsers/DenyGroups -- every account may authenticate"
     },
     {
+      "fingerprint": "13647896699dc766",
+      "rule": "SUD002",
+      "uri": "tests/fixtures/sudoers",
+      "level": "error",
+      "message": "NOPASSWD grants every command without a password prompt"
+    },
+    {
+      "fingerprint": "0f8d80dc6c345282",
+      "rule": "SUD003",
+      "uri": "tests/fixtures/sudoers",
+      "level": "error",
+      "message": "command field is ALL: every command on the host"
+    },
+    {
+      "fingerprint": "84b6d24b689922f8",
+      "rule": "SUD020",
+      "uri": "tests/fixtures/sudoers",
+      "level": "error",
+      "message": "runas user list is ALL: the command can run as any account"
+    },
+    {
       "fingerprint": "27316a2b0a1059b7",
       "rule": "db-password-assignment",
       "uri": "tests/test_changed.py",

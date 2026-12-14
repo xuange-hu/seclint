@@ -113,6 +113,15 @@ ENGINES: tuple[Engine, ...] = (
         upstream="https://github.com/xuange-hu/sshdguard",
     ),
     Engine(
+        name="sudo",
+        module="sudolint",
+        patterns=("sudoers", "sudoers.d/*", "*sudoers"),
+        description="sudoers audit: NOPASSWD on ALL, unescaped wildcards, alias expansion, effective tags",
+        command=("scan", "{path}", "--sarif"),
+        category="linux",
+        upstream="https://github.com/xuange-hu/sudolint",
+    ),
+    Engine(
         name="cron",
         module="cronlint",
         patterns=("crontab", "crontab.*", "*.crontab", "*cron.d/*"),
