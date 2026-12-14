@@ -1,51 +1,83 @@
-"""The zipapp has to be a working distribution, not a 300 KiB souvenir."""
+"""The zipapp has to be a working distribution, not a 300 KiB souvenir.
+
+Written with ``unittest`` like the rest of this repository: the CI job runs
+``python -m unittest discover``, and a pytest-style module fails at collection
+on a machine that only has the standard library.
+"""
 
 from __future__ import annotations
 
 import subprocess
 import sys
+import tempfile
+import unittest
 import zipfile
 from pathlib import Path
-
-import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-
-@pytest.fixture(scope="module")
-def pyz(tmp_path_factory) -> Path:
-    import build_pyz
-
-    return build_pyz.build(tmp_path_factory.mktemp("dist") / "seclint.pyz")
-
-
-def test_archive_contains_the_engines_and_no_pycache(pyz: Path):
-    names = zipfile.ZipFile(pyz).namelist()
-    for package in ("secretsweep", "layerlint", "docklint", "composelint", "envlint",
-                    "tlslint", "sshdguard", "sudolint", "cronlint", "workflowlint"):
-        assert f"vendor/{package}/__init__.py" in names, package
-    assert not [n for n in names if "__pycache__" in n]
-    assert "__main__.py" in names
+ENGINES = (
+    "secretsweep",
+    "layerlint",
+    "docklint",
+    "composelint",
+    "envlint",
+    "tlslint",
+    "sshdguard",
+    "sudolint",
+    "cronlint",
+    "workflowlint",
+)
 
 
-def test_runs_without_being_installed(pyz: Path):
-    proc = subprocess.run(
-        [sys.executable, str(pyz), "doctor"], capture_output=True, text=True, cwd="/"
-    )
-    assert proc.returncode == 0, proc.stderr
-    assert "secrets      ok" in proc.stdout
-    # nine engines need nothing but the standard library; workflowlint needs
-    # PyYAML, which the archive deliberately does not carry.
-    assert proc.stdout.count(" ok ") >= 9
+class Zipapp(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import build_pyz
+
+        cls._tmp = tempfile.TemporaryDirectory()
+        cls.pyz = build_pyz.build(Path(cls._tmp.name) / "seclint.pyz")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._tmp.cleanup()
+
+    def test_archive_contains_every_engine_and_no_pycache(self):
+        names = zipfile.ZipFile(self.pyz).namelist()
+        for package in ENGINES:
+            self.assertIn(f"vendor/{package}/__init__.py", names, package)
+        self.assertIn("__main__.py", names)
+        self.assertEqual([n for n in names if "__pycache__" in n], [])
+
+    def test_runs_without_being_installed(self):
+        proc = subprocess.run(
+            [sys.executable, str(self.pyz), "doctor"], capture_output=True, text=True, cwd="/"
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("secrets      ok", proc.stdout)
+        # Nine engines need nothing but the standard library. workflowlint needs
+        # PyYAML, which the archive deliberately does not carry, so the honest
+        # assertion is "at least nine", not "ten".
+        self.assertGreaterEqual(proc.stdout.count(" ok "), 9)
+
+    def test_scans_a_tree_from_outside_the_checkout(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            (Path(scratch) / "Dockerfile").write_text(
+                "FROM python:3.12\nENV DB_PASSWORD=hunter2\n", encoding="utf-8"
+            )
+            proc = subprocess.run(
+                [sys.executable, str(self.pyz), "scan", scratch, "--fail-on", "none"],
+                capture_output=True, text=True, cwd="/",
+            )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("engines", proc.stdout.splitlines()[0])
+        self.assertIn("findings", proc.stdout)
+
+    def test_the_archive_carries_source_not_a_path(self):
+        text = zipfile.ZipFile(self.pyz).read("seclint/registry.py").decode("utf-8")
+        self.assertIn("workflowlint", text)
 
 
-def test_scans_a_fixture_tree_from_the_archive(pyz: Path, tmp_path: Path):
-    (tmp_path / "Dockerfile").write_text("FROM python:3.12\nENV DB_PASSWORD=hunter2\n", encoding="utf-8")
-    proc = subprocess.run(
-        [sys.executable, str(pyz), "scan", str(tmp_path), "--fail-on", "none"],
-        capture_output=True, text=True, cwd="/",
-    )
-    assert proc.returncode == 0, proc.stderr
-    assert "engines" in proc.stdout.splitlines()[0]
-    assert "findings" in proc.stdout
+if __name__ == "__main__":
+    unittest.main()
