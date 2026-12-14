@@ -11,7 +11,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import baseline, diff, discover, registry, report, runner, suppress
+from . import baseline, diff, discover, init, registry, report, runner, suppress
 from .__about__ import __version__
 from .discover import plan
 from .sarif import merge, relativize
@@ -125,6 +125,21 @@ def command_scan(args: argparse.Namespace) -> int:
     return report.exit_code(document, args.fail_on)
 
 
+def command_init(args: argparse.Namespace) -> int:
+    root = Path(args.path)
+    if not root.is_dir():
+        print(f"seclint: {root}: not a directory", file=sys.stderr)
+        return 2
+    target, wrote = init.write_workflow(root, force=args.force)
+    if not wrote:
+        print(f"seclint: {target} already exists; --force to replace it")
+        return 0
+    print(f"seclint: wrote {target}")
+    print("")
+    print(init.BASELINE_HINT, end="")
+    return 0
+
+
 def command_engines(args: argparse.Namespace) -> int:
     rows = []
     for engine in registry.ENGINES:
@@ -217,6 +232,11 @@ def build_parser() -> argparse.ArgumentParser:
     diff_cmd.add_argument("--fail-on-new", choices=FAIL_ON, default="error",
                           help="exit 1 when this many *new* findings appear at or above the level")
     diff_cmd.set_defaults(func=command_diff)
+
+    init_cmd = sub.add_parser("init", help="write the GitHub Actions workflow that runs this")
+    init_cmd.add_argument("--path", default=".", help="repository root (default: current directory)")
+    init_cmd.add_argument("--force", action="store_true", help="overwrite an existing workflow")
+    init_cmd.set_defaults(func=command_init)
 
     engines = sub.add_parser("engines", help="list the engines and what they claim")
     engines.add_argument("--json", action="store_true")

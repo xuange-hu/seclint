@@ -120,11 +120,17 @@ In CI, the action installs itself from its own checkout:
     fail-on: error
 ```
 
+Or let it write that workflow for you:
+
+```bash
+seclint init            # writes .github/workflows/seclint.yml, refuses to overwrite
+```
+
 More recipes: [docs/ADOPTION.md](docs/ADOPTION.md).
 
-No third-party dependencies, at any layer. The engines are vendored source, the
-The merger and the report layer are standard library only; the ten engines are
-vendored, and nine of them are stdlib-only too (workflowlint needs PyYAML).
+The merger and the report layer are standard library only. The ten engines are
+vendored source, and nine of them are stdlib-only too — `workflowlint` is the
+one that needs PyYAML.
 
 ```bash
 seclint scan .                                   # text report

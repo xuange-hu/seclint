@@ -181,3 +181,36 @@ class Mcp(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class Init(unittest.TestCase):
+    def test_init_writes_a_workflow_that_parses(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            proc = run("init", "--path", scratch)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            target = Path(scratch) / ".github/workflows/seclint.yml"
+            self.assertTrue(target.exists())
+            text = target.read_text(encoding="utf-8")
+            self.assertIn("xuange-hu/seclint@v1", text)
+            self.assertIn("security-events: write", text)
+            self.assertTrue(text.startswith("name: seclint"))
+
+    def test_init_refuses_to_overwrite(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            run("init", "--path", scratch)
+            target = Path(scratch) / ".github/workflows/seclint.yml"
+            target.write_text("name: mine\n", encoding="utf-8")
+            second = run("init", "--path", scratch)
+            self.assertEqual(second.returncode, 0)
+            self.assertIn("already exists", second.stdout)
+            self.assertEqual(target.read_text(encoding="utf-8"), "name: mine\n")
+
+    def test_init_force_replaces(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            target = Path(scratch) / ".github/workflows/seclint.yml"
+            target.parent.mkdir(parents=True)
+            target.write_text("name: mine\n", encoding="utf-8")
+            self.assertEqual(run("init", "--path", scratch, "--force").returncode, 0)
+            self.assertIn("xuange-hu/seclint@v1", target.read_text(encoding="utf-8"))
+
+    def test_init_rejects_a_missing_directory(self):
+        self.assertEqual(run("init", "--path", "/nope/nope").returncode, 2)

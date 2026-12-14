@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.12.0 — 2026-12-14
+
+- **`seclint init`** writes `.github/workflows/seclint.yml` — checkout, the
+  action, SARIF upload, `fail-on: error`, all actions pinned. It refuses to
+  overwrite an existing file (`--force` replaces), and prints the three steps
+  that actually adopt it: scan, record a baseline if the repo already fails,
+  commit both.
+- 60 tests. The generated workflow is scanned by the tool in the same suite,
+  so "the workflow we ship" cannot drift from "the workflow we recommend".
+
 ## 0.11.1 — 2026-12-14
 
 - Vendor `workflowlint` 0.2.0 so the copied engine matches upstream. The
