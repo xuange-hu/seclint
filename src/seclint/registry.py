@@ -87,6 +87,15 @@ ENGINES: tuple[Engine, ...] = (
         upstream="https://github.com/xuange-hu/composelint",
     ),
     Engine(
+        name="env",
+        module="envlint",
+        patterns=(".env", ".env.*", "*.env"),
+        description="dotenv audit: export prefixes, duplicate keys, unquoted values, credentials in URLs",
+        command=("scan", "{path}", "--format", "sarif", "--fail-on", "none"),
+        category="secrets",
+        upstream="https://github.com/xuange-hu/envlint",
+    ),
+    Engine(
         name="tls",
         module="tlslint",
         patterns=("*.pem", "*.crt", "*.cer", "*.der"),

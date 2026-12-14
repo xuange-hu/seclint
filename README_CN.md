@@ -12,14 +12,21 @@
 
 ```console
 $ seclint scan .
-seclint 0.4.0 · 7 engines · 5 files considered · 7 matched
-  secrets       2 files   2 findings
+seclint 0.5.0 · 8 engines · 6 files considered · 8 matched
+  secrets       3 files   4 findings
   dockerfile    1 files   6 findings
   container     2 files  10 findings
   compose       1 files   8 findings
+  env           1 files   5 findings
   tls           1 files   4 findings
   sshd          1 files   6 findings
   cron          1 files   7 findings
+
+tests/fixtures/.env
+     2  E  ENV001   `DB_PASSWORD` holds a literal secret; a .env is a file on disk and in every backup ▲ [env]
+     2  N  ENV008   `DB_PASSWORD` uses the `export` prefix, which most loaders keep as part of the key ▲ [env]
+     2  N  db-password-assignment  Database password assignment (entropy=2.81) ▲ [secrets]
+     3  W  ENV002   `DB_PASSWORD` was already set on line 2; the last one wins ▲ [env]
 
 tests/fixtures/docker-compose.yml
      4  E  DRC001   service `api` is privileged: all capabilities and host devices ▲ [container]
@@ -28,7 +35,7 @@ tests/fixtures/docker-compose.yml
      8  E  CMP009   `DB_PASSWORD` holds a literal secret in the compose file ▲ [compose]
      8  N  db-password-assignment  Database password assignment (entropy=3.68) ▲ [secrets]
 
-43 findings (22 error, 7 warning, 14 note) · 22 corroborated · max error
+50 findings (24 error, 9 warning, 17 note) · 28 corroborated · max error
 ```
 
 `▲` 表示**互证（corroborated）**：不共享任何代码、解析器和规则表的引擎，指向了同一个字节

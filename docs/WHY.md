@@ -12,12 +12,12 @@ reports cannot.
 ## The experiment
 
 Take one directory with a deliberately bad `Dockerfile`, a compose file, a
-`crontab`, an `sshd_config` and a leaf certificate. Run seven auditors over it
+`crontab`, an `sshd_config` and a leaf certificate. Run eight auditors over it
 and merge the results.
 
 ```console
 $ seclint scan .
-seclint 0.4.0 · 7 engines · 5 files considered · 7 matched
+seclint 0.5.0 · 8 engines · 6 files considered · 8 matched
   secrets       2 files   2 findings
   dockerfile    1 files   6 findings
   container     2 files  10 findings
@@ -102,7 +102,7 @@ guessing. A scanner that silently misreads a file reports on a file nobody has.
 
 ## Where it is weak, stated plainly
 
-- Seven engines is not much of a fleet. Two categories (sshd, cron) have exactly
+- Eight engines is not much of a fleet. Two categories (sshd, cron) have exactly
   one opinion, so corroboration cannot happen there at all.
 - The overlap is thin outside containers: three engines meet on a Dockerfile and
   a compose file, one on everything else.

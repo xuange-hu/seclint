@@ -15,14 +15,21 @@ together and tells you **which findings two independent parsers agree on**.
 
 ```console
 $ seclint scan .
-seclint 0.4.0 · 7 engines · 5 files considered · 7 matched
-  secrets       2 files   2 findings
+seclint 0.5.0 · 8 engines · 6 files considered · 8 matched
+  secrets       3 files   4 findings
   dockerfile    1 files   6 findings
   container     2 files  10 findings
   compose       1 files   8 findings
+  env           1 files   5 findings
   tls           1 files   4 findings
   sshd          1 files   6 findings
   cron          1 files   7 findings
+
+tests/fixtures/.env
+     2  E  ENV001   `DB_PASSWORD` holds a literal secret; a .env is a file on disk and in every backup ▲ [env]
+     2  N  ENV008   `DB_PASSWORD` uses the `export` prefix, which most loaders keep as part of the key ▲ [env]
+     2  N  db-password-assignment  Database password assignment (entropy=2.81) ▲ [secrets]
+     3  W  ENV002   `DB_PASSWORD` was already set on line 2; the last one wins ▲ [env]
 
 tests/fixtures/docker-compose.yml
      4  E  DRC001   service `api` is privileged: all capabilities and host devices ▲ [container]
@@ -31,12 +38,7 @@ tests/fixtures/docker-compose.yml
      8  E  CMP009   `DB_PASSWORD` holds a literal secret in the compose file ▲ [compose]
      8  N  db-password-assignment  Database password assignment (entropy=3.68) ▲ [secrets]
 
-tests/fixtures/leaf.pem
-     1  E  TLS026   The certificate has no subjectAltName ▲ [tls]
-     1  E  TLS029   The certificate is self-signed ▲ [tls]
-     1  E  TLS036   The leaf certificate is marked as a CA ▲ [tls]
-
-43 findings (22 error, 7 warning, 14 note) · 22 corroborated · max error
+50 findings (24 error, 9 warning, 17 note) · 28 corroborated · max error
 ```
 
 `▲` means **corroborated**: engines that share no code, no parser and no rule
@@ -137,18 +139,21 @@ scanning nothing).
 | `container` | [docklint](https://github.com/xuange-hu/docklint) | Dockerfile, compose, `.dockerignore` | whole tree |
 | `compose` | [composelint](https://github.com/xuange-hu/composelint) | `docker-compose*.yml`, `compose*.yml` | per file |
 | `secrets` | [secretsweep](https://github.com/xuange-hu/secretsweep) | every text file | whole tree |
+| `env` | [envlint](https://github.com/xuange-hu/envlint) | `.env`, `.env.*` | per file |
 | `tls` | [tlslint](https://github.com/xuange-hu/tlslint) | `*.pem`, `*.crt`, `*.der` | per file |
 | `sshd` | [sshdguard](https://github.com/xuange-hu/sshdguard) | `sshd_config` and friends | per file |
 | `cron` | [cronlint](https://github.com/xuange-hu/cronlint) | `crontab`, `/etc/cron.d/*` | per file |
 
-Seven shipped, more in [docs/ROADMAP.md](docs/ROADMAP.md). Adding one is a copy of
+Eight shipped, more in [docs/ROADMAP.md](docs/ROADMAP.md). Adding one is a copy of
 the package into `vendor/` plus one row in `registry.py` — see
 [docs/engines.md](docs/engines.md).
 
 The overlap is on purpose, and it now spans two formats. Three engines read a
 Dockerfile (`layerlint`, `docklint`, `secretsweep`) and three read a compose
-file (`docklint`, `composelint`, `secretsweep`). That is what makes corroboration
-a measured fact rather than a promise.
+file (`docklint`, `composelint`, `secretsweep`), and a `.env` is read by two
+(`envlint`, `secretsweep`) — one judging the structure, one the value, landing on
+the same line. That is what makes corroboration a measured fact rather than a
+promise.
 
 ## Adopting it on a repo that already fails
 

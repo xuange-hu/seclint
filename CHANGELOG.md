@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 — 2026-12-14
+
+- Eighth engine: **envlint**. `.env` and `.env.*` files are now dispatched, so
+  the one file format where a typo turns into "the variable does not exist" is
+  covered. 50 findings in the fixtures, 28 corroborated (was 43/22).
+- A `.env` line is now read by two engines: envlint judges its structure, the
+  secrets sweep judges its value, and both land on the same line.
+
 ## 0.4.3 — 2026-12-14
 
 - The composite action installs **from its own checkout** instead of `pip install
