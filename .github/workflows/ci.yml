@@ -48,14 +48,17 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Written outside the checkout on purpose: a SARIF report quotes the
+      # findings, so leaving one in the tree makes the next scan of the tree
+      # report the report's own secrets. It did, on the first run.
       - name: Scan the fixtures and upload SARIF
         env:
           PYTHONPATH: src:vendor
-        run: python -m seclint scan tests/fixtures --format sarif --fail-on none -o seclint.sarif
+        run: python -m seclint scan tests/fixtures --format sarif --fail-on none -o "$RUNNER_TEMP/seclint.sarif"
 
       - uses: github/codeql-action/upload-sarif@v3
         with:
-          sarif_file: seclint.sarif
+          sarif_file: ${{ runner.temp }}/seclint.sarif
           category: seclint-fixtures
 
       - name: Gate this repository against its own baseline
