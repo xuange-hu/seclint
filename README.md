@@ -87,6 +87,8 @@ output:
 
 You get fewer rules than a monolith and a smaller install; what you get instead
 is a second opinion on every finding, printed next to the first one.
+The full side-by-side — including which tool to use instead of this one — is in
+[docs/COMPARISON.md](docs/COMPARISON.md).
 
 ## Why this exists
 
@@ -180,7 +182,7 @@ scanning nothing).
 
 Ten shipped, more in [docs/ROADMAP.md](docs/ROADMAP.md). Adding one is a copy of
 the package into `vendor/` plus one row in `registry.py` — see
-[docs/engines.md](docs/engines.md).
+[docs/engines.md](docs/engines.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
 The overlap is on purpose, and it now spans two formats. Three engines read a
 Dockerfile (`layerlint`, `docklint`, `secretsweep`) and three read a compose
