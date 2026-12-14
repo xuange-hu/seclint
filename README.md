@@ -215,7 +215,7 @@ cannot express "this line is fine, and the reason is here". So a comment is
 enough, and it travels with the code review:
 
 ```bash
-DB_PASSWORD=changeme        # seclint: ignore ENV001,secretsweep:db-password-assignment
+DB_PASSWORD=${VAULT_REF}    # seclint: ignore ENV001,secretsweep:db-password-assignment
 ```
 
 ```dockerfile

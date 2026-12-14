@@ -4,7 +4,7 @@ A baseline file answers "this repository already had these 110 findings".
 It cannot answer "this one line is fine, and here is why", and the reason
 lives in the review comment nobody reads. So a file may carry directives:
 
-    DB_PASSWORD=hunter2          # seclint: ignore ENV001,secretsweep:DB001
+    DB_PASSWORD=${VAULT_REF}     # seclint: ignore ENV001,secretsweep:DB001
     # seclint: ignore-next-line CMP007
     privileged: true
     # seclint: ignore-file LYR401
