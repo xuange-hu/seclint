@@ -126,6 +126,7 @@ In CI, the action installs itself from its own checkout:
 in one file:
 
 ```bash
+curl -sSL -o seclint.pyz https://github.com/xuange-hu/seclint/releases/latest/download/seclint.pyz
 python3 seclint.pyz scan .
 ```
 
