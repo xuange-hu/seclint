@@ -129,6 +129,20 @@ ENGINES: tuple[Engine, ...] = (
         category="linux",
         upstream="https://github.com/xuange-hu/cronlint",
     ),
+    Engine(
+        name="workflow",
+        module="workflowlint",
+        patterns=(
+            ".github/workflows/*.yml",
+            ".github/workflows/*.yaml",
+            "*/.github/workflows/*.yml",
+            "*/.github/workflows/*.yaml",
+        ),
+        description="GitHub Actions audit: pr_target/workflow_run checkouts, script injection, OIDC next to mutable refs",
+        command=("scan", "{path}", "--sarif", "-", "--fail-on", "none"),
+        category="ci",
+        upstream="https://github.com/xuange-hu/workflowlint",
+    ),
 )
 
 BY_NAME: dict[str, Engine] = {engine.name: engine for engine in ENGINES}

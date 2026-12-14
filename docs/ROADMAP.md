@@ -21,21 +21,31 @@ it, not by what is easiest.
 - [x] **Wider overlap.** Compose joined Dockerfile in having three engines that
   can triangulate on one line (`docklint`, `composelint`, `secretsweep`).
 - [x] **`tlslint` on certificates** (`*.pem`, `*.crt`, `*.der`), offline.
-- [ ] **`envlint` on `.env` files**, so the remaining category gets the same
-  treatment.
-- [ ] **Inline suppression comments.** `# seclint: ignore CRN023 -- reason`,
-  with the reason required and the suppression counted in the summary so it
-  cannot rot silently.
-- [ ] **GitHub Action on the marketplace.** `action.yml` exists; it needs a
-  published tag and a listing.
-- [ ] **`seclint diff`.** Scan two refs and report only findings introduced by
-  the change. This is what makes it usable on a 200k-line repo.
+- [x] **`envlint` on `.env` files** (0.5.0).
+- [x] **Inline suppression comments** (0.8.0–0.8.1): `# seclint: ignore CRN023
+  -- reason`, unreasoned and unused directives both counted.
+- [ ] **GitHub Action on the marketplace.** `action.yml` installs from
+  `$GITHUB_ACTION_PATH` and self-tests via `uses: ./`; the listing needs a
+  click in the repository settings that only the owner can make.
+- [x] **`seclint diff`** (0.6.0) and `--changed` / `--since REV` (0.7.0):
+  fingerprints ignore line numbers, so a moved finding is not a new finding.
+
+## Shipped — 0.4 … 0.10
+
+- [x] `tlslint` (0.4.0) — certificates, offline, no OpenSSL CLI needed
+- [x] `envlint` (0.5.0) — dotenv files
+- [x] `seclint diff` (0.6.0), `--changed` / `--since` (0.7.0)
+- [x] Inline suppression (0.8.0), reasons (0.8.1)
+- [x] `sudolint` (0.9.0) — the one file where a single word removes the password
+- [x] `workflowlint` (0.10.0) — GitHub Actions: the trigger × checkout ×
+  injection triangle, OIDC next to mutable action refs, and the switches that
+  turn a red build green
 
 ## Later — 1.0
 
 - [ ] **Remaining engines from the fleet.** Each one is a `vendor/` copy plus a
-  registry row (see [engines.md](engines.md)): `tlslint`, `sudolint`, `envlint`,
-  `sysctllint`, `nginxlint`, `pamguard`, `firewalllint`.
+  registry row (see [engines.md](engines.md)): `sysctllint`, `nginxlint`,
+  `pamguard`, `firewalllint`.
 - [ ] **Severity normalisation.** Engines disagree on what "high" means. Publish
   one scale mapped from each engine's own levels, and say in the report which
   mapping was used.

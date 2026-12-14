@@ -15,7 +15,7 @@ together and tells you **which findings two independent parsers agree on**.
 
 ```console
 $ seclint scan .
-seclint 0.9.0 · 9 engines · 7 files considered · 9 matched
+seclint 0.10.0 · 10 engines · 8 files considered · 10 matched
   secrets       3 files   4 findings
   dockerfile    1 files   6 findings
   container     2 files  10 findings
@@ -23,7 +23,9 @@ seclint 0.9.0 · 9 engines · 7 files considered · 9 matched
   env           1 files   5 findings
   tls           1 files   4 findings
   sshd          1 files   6 findings
+  sudo          1 files   5 findings
   cron          1 files   7 findings
+  workflow      1 files   4 findings
 
 tests/fixtures/.env
      2  E  ENV001   `DB_PASSWORD` holds a literal secret; a .env is a file on disk and in every backup ▲ [env]
@@ -38,7 +40,7 @@ tests/fixtures/docker-compose.yml
      8  E  CMP009   `DB_PASSWORD` holds a literal secret in the compose file ▲ [compose]
      8  N  db-password-assignment  Database password assignment (entropy=3.68) ▲ [secrets]
 
-55 findings (29 error, 9 warning, 17 note) · 28 corroborated · max error
+59 findings (31 error, 9 warning, 19 note) · 28 corroborated · max error
 ```
 
 `▲` means **corroborated**: engines that share no code, no parser and no rule
@@ -151,8 +153,9 @@ scanning nothing).
 | `sshd` | [sshdguard](https://github.com/xuange-hu/sshdguard) | `sshd_config` and friends | per file |
 | `sudo` | [sudolint](https://github.com/xuange-hu/sudolint) | `sudoers`, `/etc/sudoers.d/*` | per file |
 | `cron` | [cronlint](https://github.com/xuange-hu/cronlint) | `crontab`, `/etc/cron.d/*` | per file |
+| `workflow` | [workflowlint](https://github.com/xuange-hu/workflowlint) | `.github/workflows/*.y*ml` | per file |
 
-Nine shipped, more in [docs/ROADMAP.md](docs/ROADMAP.md). Adding one is a copy of
+Ten shipped, more in [docs/ROADMAP.md](docs/ROADMAP.md). Adding one is a copy of
 the package into `vendor/` plus one row in `registry.py` — see
 [docs/engines.md](docs/engines.md).
 
@@ -237,7 +240,7 @@ indistinguishable from "forgotten" a month later.
 The part that matters more than the feature: **suppression is never silent**.
 
 ```text
-55 findings (29 error, 9 warning, 17 note) · 28 corroborated · max error
+59 findings (31 error, 9 warning, 19 note) · 28 corroborated · max error
 2 suppressed by inline directives (3 found, 2 unused, 1 without a reason)
 ```
 

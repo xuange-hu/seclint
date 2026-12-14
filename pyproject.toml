@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "seclint"
-version = "0.7.0"
+version = "0.10.0"
 description = "One command that runs every config auditor in the fleet and merges the evidence into a single SARIF report."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -18,8 +18,9 @@ keywords = [
   "devsecops",
   "configuration",
   "mcp",
-  "zero-dependencies",
+  "dependencies",
 ]
+dependencies = ["PyYAML>=6"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Developers",
@@ -45,4 +46,4 @@ package-dir = { "" = "src" }
 
 [tool.setuptools.packages.find]
 where = ["src", "vendor"]
-include = ["seclint*", "layerlint*", "docklint*", "composelint*", "secretsweep*", "sshdguard*", "cronlint*", "tlslint*", "envlint*", "sudolint*"]
+include = ["seclint*", "layerlint*", "docklint*", "composelint*", "secretsweep*", "sshdguard*", "cronlint*", "tlslint*", "envlint*", "sudolint*", "workflowlint*"]

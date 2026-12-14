@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.10.0 — 2026-12-14
+
+- **Tenth engine: workflowlint** (`.github/workflows/*.y*ml`). The CI config is
+  the one file in the repository that holds a token and a shell, so it belongs
+  in the same report as the Dockerfile: `pull_request_target` and
+  `workflow_run` checkouts of attacker-controlled refs, event payload and
+  dispatch inputs interpolated straight into `run:`, `write-all`, mutable
+  action refs next to `id-token: write`, self-hosted runners, artifacts of the
+  whole workspace.
+- PyYAML is now the only third-party dependency, pulled in by that engine.
+  The other nine remain stdlib-only, and `seclint doctor` still reports each
+  one separately.
+- Fixtures gain a workflow file: 8 files / 59 findings (31 error, 9 warning,
+  19 note), 28 corroborated.
+
 ## 0.9.0 — 2026-12-14
 
 - **Ninth engine: sudolint** (`sudoers`, `/etc/sudoers.d/*`, `*sudoers`). The one

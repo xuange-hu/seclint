@@ -42,7 +42,7 @@ class Scan(unittest.TestCase):
         finished = run("scan", str(FIXTURES), "--format", "json", "--fail-on", "none")
         payload = json.loads(finished.stdout)
         self.assertGreater(payload["summary"]["total"], 0)
-        self.assertEqual({row["engine"] for row in payload["engines"]}, {"dockerfile", "container", "compose", "tls", "secrets", "sshd", "cron", "env", "sudo"})
+        self.assertEqual({row["engine"] for row in payload["engines"]}, {"dockerfile", "container", "compose", "tls", "secrets", "sshd", "cron", "env", "sudo", "workflow"})
         first = payload["findings"][0]
         self.assertTrue({"engine", "rule", "level", "uri", "line", "message"} <= set(first))
 
@@ -111,7 +111,7 @@ class Engines(unittest.TestCase):
     def test_engine_list_includes_patterns(self):
         payload = json.loads(run("engines", "--json").stdout)
         names = {row["name"] for row in payload}
-        self.assertEqual(names, {"dockerfile", "container", "compose", "tls", "secrets", "sshd", "cron", "env", "sudo"})
+        self.assertEqual(names, {"dockerfile", "container", "compose", "tls", "secrets", "sshd", "cron", "env", "sudo", "workflow"})
         self.assertTrue(all(row["installed"] for row in payload))
 
 

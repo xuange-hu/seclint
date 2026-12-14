@@ -12,7 +12,7 @@
 
 ```console
 $ seclint scan .
-seclint 0.9.0 · 9 engines · 7 files considered · 9 matched
+seclint 0.10.0 · 10 engines · 8 files considered · 10 matched
   secrets       3 files   4 findings
   dockerfile    1 files   6 findings
   container     2 files  10 findings
@@ -20,7 +20,9 @@ seclint 0.9.0 · 9 engines · 7 files considered · 9 matched
   env           1 files   5 findings
   tls           1 files   4 findings
   sshd          1 files   6 findings
+  sudo          1 files   5 findings
   cron          1 files   7 findings
+  workflow      1 files   4 findings
 
 tests/fixtures/.env
      2  E  ENV001   `DB_PASSWORD` holds a literal secret; a .env is a file on disk and in every backup ▲ [env]
@@ -35,7 +37,7 @@ tests/fixtures/docker-compose.yml
      8  E  CMP009   `DB_PASSWORD` holds a literal secret in the compose file ▲ [compose]
      8  N  db-password-assignment  Database password assignment (entropy=3.68) ▲ [secrets]
 
-55 findings (29 error, 9 warning, 17 note) · 28 corroborated · max error
+59 findings (31 error, 9 warning, 19 note) · 28 corroborated · max error
 ```
 
 `▲` 表示**互证（corroborated）**：不共享任何代码、解析器和规则表的引擎，指向了同一个字节
@@ -90,6 +92,7 @@ seclint mcp                                      # stdio 上的 MCP server
 | `tls` | tlslint | `*.pem`、`*.crt`、`*.der` | 单文件 |
 | `sshd` | sshdguard | `sshd_config` 及其变体 | 单文件 |
 | `sudo` | [sudolint](https://github.com/xuange-hu/sudolint) | `sudoers`、`/etc/sudoers.d/*` | 单文件 |
+| `workflow` | [workflowlint](https://github.com/xuange-hu/workflowlint) | `.github/workflows/*.y*ml` | 单文件 |
 | `cron` | cronlint | `crontab`、`/etc/cron.d/*` | 单文件 |
 
 已接入 8 个，路线见 [docs/ROADMAP.md](docs/ROADMAP.md)。新增一个引擎 = 把包复制进
