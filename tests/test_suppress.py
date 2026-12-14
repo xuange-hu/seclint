@@ -78,3 +78,26 @@ def test_rule_list_and_wildcard(tmp_path: Path) -> None:
     summary = suppress.apply(doc, tmp_path)
     assert summary.suppressed == 2
     assert [r["ruleId"] for r in doc["runs"][0]["results"]] == ["ENV003"]
+
+
+def test_reason_after_double_dash_is_captured(tmp_path: Path) -> None:
+    (tmp_path / "a.env").write_text("A=1  # seclint: ignore ENV001 -- vendor sample, rotated\n", encoding="utf-8")
+    directives = suppress.parse((tmp_path / "a.env").read_text(encoding="utf-8"))
+    assert directives[0].rules == {"ENV001"}
+    assert directives[0].reason == "vendor sample, rotated"
+
+
+def test_em_dash_reason_without_rules_means_all_rules(tmp_path: Path) -> None:
+    (tmp_path / "gen.conf").write_text("# seclint: ignore-file — 生成文件，不予评估\n", encoding="utf-8")
+    doc = _doc(("gen.conf", 1, "X1"))
+    summary = suppress.apply(doc, tmp_path)
+    assert summary.suppressed == 1
+    assert summary.unreasoned == 0
+
+
+def test_missing_reason_is_counted_not_fatal(tmp_path: Path) -> None:
+    (tmp_path / "a.env").write_text("A=1  # seclint: ignore ENV001\n", encoding="utf-8")
+    doc = _doc(("a.env", 1, "ENV001"))
+    summary = suppress.apply(doc, tmp_path)
+    assert summary.suppressed == 1
+    assert summary.unreasoned == 1

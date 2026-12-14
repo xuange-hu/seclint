@@ -40,6 +40,7 @@ class Summary:
     suppressed: int = 0
     directives: int = 0
     unused: int = 0
+    unreasoned: int = 0
     enabled: bool = True
 
     def as_dict(self) -> dict:
@@ -47,6 +48,7 @@ class Summary:
             "inline_suppressed": self.suppressed,
             "inline_directives": self.directives,
             "inline_unused": self.unused,
+            "inline_unreasoned": self.unreasoned,
         }
 
 
@@ -58,6 +60,7 @@ class Directive:
     line: int
     rules: set[str] | None  # None means "every rule"
     raw: str = ""
+    reason: str = ""
     used: bool = False
 
     def covers(self, rule: str, lineno: int) -> bool:
@@ -70,10 +73,23 @@ class Directive:
         return lineno == self.line + 1
 
 
+_REASON = re.compile(r"(?:^|\s)(?:--|—{1,2}|because)\s+")
+
+
+def _split(text: str) -> tuple[str, str]:
+    """Split a directive body into (rule list, reason)."""
+    text = text.split("-->")[0]
+    match = _REASON.search(text)
+    if match:
+        head, tail = text[: match.start()], text[match.end() :]
+    else:
+        head, tail = text, ""
+    head = re.split(r"\s" + _COMMENT, head)[0]
+    return head, tail.strip()
+
+
 def _rules(text: str) -> set[str] | None:
     """Rule ids named by a directive; ``None`` means "all rules here"."""
-    text = text.split("-->")[0]
-    text = re.split(r"\s" + _COMMENT, text)[0]
     found = {tok for tok in _RULE.findall(text) if tok.lower() not in ("and", "or")}
     return found or None
 
@@ -86,8 +102,9 @@ def parse(text: str) -> list[Directive]:
         if not match:
             continue
         kind = (match.group(1) or "").lstrip("-") or "line"
+        head, reason = _split(match.group(2) or "")
         directives.append(
-            Directive(kind=kind, line=lineno, rules=_rules(match.group(2) or ""), raw=line.strip())
+            Directive(kind=kind, line=lineno, rules=_rules(head), raw=line.strip(), reason=reason)
         )
     return directives
 
@@ -139,4 +156,5 @@ def apply(document: dict, root: Path | None = None, enabled: bool = True) -> Sum
     for directives in cache.values():
         summary.directives += len(directives)
         summary.unused += sum(1 for d in directives if not d.used)
+        summary.unreasoned += sum(1 for d in directives if d.used and not d.reason)
     return summary

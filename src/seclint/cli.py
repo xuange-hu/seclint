@@ -86,6 +86,9 @@ def command_scan(args: argparse.Namespace) -> int:
     if inline.unused and not args.quiet:
         print(f"seclint: {inline.unused} inline directive(s) matched nothing "
               f"(stale ignore or wrong rule id)", file=sys.stderr)
+    if inline.unreasoned and not args.quiet:
+        print(f"seclint: {inline.unreasoned} inline directive(s) have no reason "
+              f"(append `-- why` so the next reader knows)", file=sys.stderr)
 
     suppressed = 0
     if args.write_baseline:

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.1 — 2026-12-14
+
+- Directives take an optional reason: `# seclint: ignore ENV001 -- vendor sample,
+  rotated`. It is parsed out, so the text report can tell you how many
+  suppressions still lack one (`2 suppressed by inline directives (2 found, 1
+  without a reason)`), and stderr says the same. Not enforced as a hard error —
+  a gate that refuses to run because a comment is terse is a gate people disable.
+- `—` (em dash) works as the separator too, because that is what gets typed in
+  Chinese comments.
+- 52 tests (was 49).
+
 ## 0.8.0 — 2026-12-14
 
 - **Inline suppression** (`seclint: ignore RULE`, `ignore-next-line`,

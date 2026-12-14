@@ -229,13 +229,15 @@ ENV BUILD_TOKEN=placeholder
 ```
 
 Three forms, three scopes: same line, next line, whole file. Rules may be a
-comma list, `*`, or omitted to mean "everything here".
+comma list, `*`, or omitted to mean "everything here". Add `-- why` (or `— why`)
+and the reason is kept with the directive, because "ignored" without a reason is
+indistinguishable from "forgotten" a month later.
 
 The part that matters more than the feature: **suppression is never silent**.
 
 ```text
 50 findings (24 error, 9 warning, 17 note) · 28 corroborated · max error
-2 suppressed by inline directives (3 found, 1 unused)
+2 suppressed by inline directives (3 found, 2 unused, 1 without a reason)
 ```
 
 The unused count goes to stderr as well, because a directive that matches

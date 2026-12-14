@@ -95,10 +95,12 @@ def to_text(
     if suppressed:
         out.append(f"{suppressed} accepted by the baseline, not reported")
     if inline is not None and inline.suppressed:
-        out.append(
-            f"{inline.suppressed} suppressed by inline directives "
-            f"({inline.directives} found, {inline.unused} unused)"
-        )
+        detail = f"{inline.suppressed} suppressed by inline directives ({inline.directives} found"
+        if inline.unused:
+            detail += f", {inline.unused} unused"
+        if inline.unreasoned:
+            detail += f", {inline.unreasoned} without a reason"
+        out.append(detail + ")")
     return "\n".join(out)
 
 
