@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "seclint"
-version = "0.5.0"
+version = "0.6.0"
 description = "One command that runs every config auditor in the fleet and merges the evidence into a single SARIF report."
 readme = "README.md"
 requires-python = ">=3.10"

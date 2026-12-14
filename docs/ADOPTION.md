@@ -45,6 +45,15 @@ seclint scan . --baseline .seclint-baseline.json --fail-on error
 The fingerprint is `sha1(rule | uri | normalized message)`, with no line number,
 so moving code around does not resurrect a suppressed finding.
 
+## 3b. Prove that a refactor did not make it worse
+
+```bash
+seclint scan . --format sarif -o before.sarif --fail-on none --quiet
+# … change things …
+seclint scan . --format sarif -o after.sarif --fail-on none --quiet
+seclint diff before.sarif after.sarif --fail-on-new error
+```
+
 ## 4. Read the corroboration column, not the finding count
 
 Two engines agreeing on the same file and line is a different claim from one

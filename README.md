@@ -155,6 +155,24 @@ file (`docklint`, `composelint`, `secretsweep`), and a `.env` is read by two
 the same line. That is what makes corroboration a measured fact rather than a
 promise.
 
+## Did this change make it worse
+
+```console
+$ seclint diff before.sarif after.sarif
+before.sarif -> after.sarif
+  added 1 · fixed 12 · unchanged 30
+  new:
+    + CMP009  deploy/compose.yml:31  `DB_PASSWORD` holds a literal secret in the compose file [compose]
+$ echo $?
+1
+```
+
+`--baseline` answers "is this allowed to ship". `diff` answers a different
+question — twelve findings gone and one error arrived is progress that still
+fails the gate, and it should. Fingerprints ignore line numbers, so a refactor
+that moves code is not a diff of noise. Exit code follows *new* findings only:
+`--fail-on-new error|warning|note|none`.
+
 ## Adopting it on a repo that already fails
 
 Forty pre-existing findings means the gate is off forever. Record them once, and

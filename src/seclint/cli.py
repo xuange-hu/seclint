@@ -11,7 +11,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import baseline, registry, report, runner
+from . import baseline, diff, registry, report, runner
 from .__about__ import __version__
 from .discover import plan
 from .sarif import merge, relativize
@@ -139,6 +139,17 @@ def command_mcp(args: argparse.Namespace) -> int:
     return serve()
 
 
+def command_diff(args: argparse.Namespace) -> int:
+    old_items, _ = diff.read(Path(args.old))
+    new_items, _ = diff.read(Path(args.new))
+    added, fixed, same = diff.compare(old_items, new_items)
+    if args.format == "json":
+        print(json.dumps(diff.document(args.old, args.new, added, fixed, same), indent=2, ensure_ascii=False))
+    else:
+        sys.stdout.write(diff.render(args.old, args.new, added, fixed, same))
+    return diff.exit_code(added, args.fail_on_new)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="seclint",
@@ -160,6 +171,14 @@ def build_parser() -> argparse.ArgumentParser:
     scan.add_argument("-o", "--output", help="write the report to a file instead of stdout")
     scan.add_argument("--quiet", action="store_true", help="write nothing, exit code only")
     scan.set_defaults(func=command_scan)
+
+    diff_cmd = sub.add_parser("diff", help="compare two SARIF reports and report what changed")
+    diff_cmd.add_argument("old")
+    diff_cmd.add_argument("new")
+    diff_cmd.add_argument("--format", choices=("text", "json"), default="text")
+    diff_cmd.add_argument("--fail-on-new", choices=FAIL_ON, default="error",
+                          help="exit 1 when this many *new* findings appear at or above the level")
+    diff_cmd.set_defaults(func=command_diff)
 
     engines = sub.add_parser("engines", help="list the engines and what they claim")
     engines.add_argument("--json", action="store_true")

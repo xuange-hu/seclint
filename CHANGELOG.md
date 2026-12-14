@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 — 2026-12-14
+
+- `seclint diff OLD.sarif NEW.sarif` — what changed between two runs, with the
+  same fingerprints the baseline uses, so moved lines are not new findings.
+  Exit code follows *new* findings only. Closes #4.
+- 38 tests (was 34).
+
 ## 0.5.0 — 2026-12-14
 
 - Eighth engine: **envlint**. `.env` and `.env.*` files are now dispatched, so
