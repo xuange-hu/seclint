@@ -133,3 +133,72 @@ def exit_code(document: dict, fail_on: str) -> int:
         if LEVEL_ORDER.get(result.get("level", "none"), 0) >= threshold:
             return 1
     return 0
+
+def to_markdown(
+    document: dict,
+    engine_rows: list[dict],
+    version: str,
+    matched: int,
+    considered: int,
+    suppressed: int = 0,
+    inline=None,
+) -> str:
+    """A report that survives a pull-request comment.
+
+    The text format is for a terminal; this one is for the place where a
+    reviewer actually reads it. Corroboration becomes a count in its own
+    column instead of a glyph, because in markdown a ▲ is a footnote nobody
+    hovers.
+    """
+    rows = findings_rows(document["runs"][0]["results"])
+    summary = summarise(document)
+    levels = summary["by_level"]
+
+    out: list[str] = []
+    out.append(f"### seclint {version}")
+    out.append("")
+    if not rows:
+        out.append(f"No findings across {considered} file(s) checked by {len(engine_rows)} engine(s).")
+        if suppressed:
+            out.append("")
+            out.append(f"_{suppressed} finding(s) accepted by the baseline._")
+        return "\n".join(out)
+
+    out.append(
+        f"**{summary['total']} findings** — {levels['error']} error · {levels['warning']} warning · "
+        f"{levels['note']} note · **{summary['corroborated']} corroborated** "
+        f"(two or more engines agree on the same line). "
+        f"{considered} file(s) considered, {matched} matched."
+    )
+    out.append("")
+    out.append("| file | line | level | rule | message | engines |")
+    out.append("| --- | ---: | --- | --- | --- | --- |")
+    for row in rows:
+        message = row["message"].replace("\n", " ").replace("|", "\\|")
+        if len(message) > 120:
+            message = message[:117] + "..."
+        engines = ", ".join(row["corroboration"]) if row["corroborated"] else row["engine"]
+        if row["corroborated"]:
+            engines = f"**{engines}**"
+        out.append(
+            f"| `{row['uri']}` | {row['line']} | {row['level']} | `{row['rule']}` | {message} | {engines} |"
+        )
+
+    failed = [row for row in engine_rows if row.get("error")]
+    if failed:
+        out.append("")
+        out.append("Engines that did not complete:")
+        out.append("")
+        for row in failed:
+            first = row["error"].splitlines()[0]
+            out.append(f"- `{row['engine']}` — {first}")
+
+    if suppressed or (inline is not None and inline.suppressed):
+        bits = []
+        if suppressed:
+            bits.append(f"{suppressed} accepted by the baseline")
+        if inline is not None and inline.suppressed:
+            bits.append(f"{inline.suppressed} suppressed by inline directives")
+        out.append("")
+        out.append("_" + "; ".join(bits) + "._")
+    return "\n".join(out)

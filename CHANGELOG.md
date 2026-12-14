@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.11.0 — 2026-12-14
+
+- **`--format markdown`**, because the reviewer reads the pull request, not the
+  terminal. One table row per finding, corroboration rendered as the list of
+  engines that agree (in bold) instead of a glyph, pipes escaped, and a clean
+  scan says so in one sentence.
+- 56 tests.
+
 ## 0.10.0 — 2026-12-14
 
 - **Tenth engine: workflowlint** (`.github/workflows/*.y*ml`). The CI config is

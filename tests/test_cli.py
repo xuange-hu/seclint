@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -105,6 +106,34 @@ class Scan(unittest.TestCase):
             finished = run("scan", folder, "--fail-on", "none")
             self.assertEqual(finished.returncode, 0)
             self.assertIn("no findings", finished.stdout)
+
+
+class Markdown(unittest.TestCase):
+    def test_markdown_has_a_table_and_one_row_per_finding(self):
+        proc = run("scan", "tests/fixtures", "--fail-on", "none", "--format", "markdown")
+        self.assertEqual(proc.returncode, 0)
+        out = proc.stdout
+        self.assertIn("### seclint", out)
+        self.assertIn("| file | line | level | rule | message | engines |", out)
+        report = json.loads(run("scan", "tests/fixtures", "--fail-on", "none", "--format", "json").stdout)
+        body = [line for line in out.splitlines() if line.startswith("| `")]
+        self.assertEqual(len(body), len(report["findings"]))
+
+    def test_markdown_escapes_pipes_in_messages(self):
+        out = run("scan", "tests/fixtures", "--fail-on", "none", "--format", "markdown").stdout
+        for line in out.splitlines():
+            if line.startswith("| `"):
+                self.assertEqual(line.count("|") - line.count("\\|"), 7)
+
+    def test_markdown_names_corroboration_as_a_pair(self):
+        out = run("scan", "tests/fixtures", "--fail-on", "none", "--format", "markdown").stdout
+        self.assertIn("**env, secrets**", out)
+
+    def test_markdown_says_clean_when_clean(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            (Path(scratch) / "README.md").write_text("nothing to audit here\n", encoding="utf-8")
+            out = run("scan", scratch, "--fail-on", "none", "--format", "markdown").stdout
+        self.assertIn("No findings", out)
 
 
 class Engines(unittest.TestCase):

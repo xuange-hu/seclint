@@ -123,12 +123,14 @@ In CI, the action installs itself from its own checkout:
 More recipes: [docs/ADOPTION.md](docs/ADOPTION.md).
 
 No third-party dependencies, at any layer. The engines are vendored source, the
-SARIF merger is standard library only.
+The merger and the report layer are standard library only; the ten engines are
+vendored, and nine of them are stdlib-only too (workflowlint needs PyYAML).
 
 ```bash
 seclint scan .                                   # text report
 seclint scan . --format sarif -o seclint.sarif   # GitHub code scanning input
 seclint scan . --format json                     # machine readable
+seclint scan . --format markdown -o comment.md   # paste into a pull request
 seclint scan . --fail-on error --quiet           # CI gate, exit code only
 seclint scan . --only container --only sshd      # restrict engines
 seclint engines                                  # what is installed, what it claims

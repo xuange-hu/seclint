@@ -2,6 +2,41 @@
   "version": 1,
   "accepted": [
     {
+      "fingerprint": "bf534873ba2a0f69",
+      "rule": "WF005",
+      "uri": ".github/workflows/action.yml",
+      "level": "note",
+      "message": "no permissions: block — the token inherits the repository default"
+    },
+    {
+      "fingerprint": "84e326e22c6d984b",
+      "rule": "WF007",
+      "uri": ".github/workflows/action.yml",
+      "level": "note",
+      "message": "'actions/checkout@v4' is pinned to a mutable ref"
+    },
+    {
+      "fingerprint": "8ecaa3683f32adcc",
+      "rule": "WF007",
+      "uri": ".github/workflows/ci.yml",
+      "level": "note",
+      "message": "'actions/checkout@v4' is pinned to a mutable ref"
+    },
+    {
+      "fingerprint": "77a32de5058fb040",
+      "rule": "WF007",
+      "uri": ".github/workflows/ci.yml",
+      "level": "note",
+      "message": "'actions/setup-python@v5' is pinned to a mutable ref"
+    },
+    {
+      "fingerprint": "79324c3f2b9603cc",
+      "rule": "WF007",
+      "uri": ".github/workflows/ci.yml",
+      "level": "note",
+      "message": "'github/codeql-action/upload-sarif@v3' is pinned to a mutable ref"
+    },
+    {
       "fingerprint": "d494ca1870a2ec52",
       "rule": "db-password-assignment",
       "uri": "docs/PROMOTION.md",
@@ -42,6 +77,34 @@
       "uri": "tests/fixtures/.env",
       "level": "note",
       "message": "Database password assignment (confidence=likely, entropy=2.81, masked=*******); bucket:test"
+    },
+    {
+      "fingerprint": "10637238fce17857",
+      "rule": "WF001",
+      "uri": "tests/fixtures/.github/workflows/leak.yml",
+      "level": "error",
+      "message": "'actions/checkout@v4' checks out the PR head under pull_request_target — fork code runs with the base repo's secrets"
+    },
+    {
+      "fingerprint": "a1e1147fb157b838",
+      "rule": "WF003",
+      "uri": "tests/fixtures/.github/workflows/leak.yml",
+      "level": "error",
+      "message": "'echo \"PR ${{ github.event.pull_request.title }}\"' interpolates ${{ github.event.pull_request.title }} into a shell script — pass it through env: and quote the variable"
+    },
+    {
+      "fingerprint": "46f35566573ab0a8",
+      "rule": "WF005",
+      "uri": "tests/fixtures/.github/workflows/leak.yml",
+      "level": "note",
+      "message": "no permissions: block — the token inherits the repository default"
+    },
+    {
+      "fingerprint": "442cb93f0f9f4fb1",
+      "rule": "WF007",
+      "uri": "tests/fixtures/.github/workflows/leak.yml",
+      "level": "note",
+      "message": "'actions/checkout@v4' is pinned to a mutable ref"
     },
     {
       "fingerprint": "da70c6ccece303b3",

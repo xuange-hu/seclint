@@ -103,6 +103,8 @@ def command_scan(args: argparse.Namespace) -> int:
     rows = _engine_rows(runs)
     if args.format == "sarif":
         text = json.dumps(document, indent=2, ensure_ascii=False)
+    elif args.format == "markdown":
+        text = report.to_markdown(document, rows, __version__, matched, considered, suppressed, inline)
     elif args.format == "json":
         text = json.dumps(report.to_json(document, rows, __version__, suppressed, inline), indent=2, ensure_ascii=False)
     else:
@@ -186,7 +188,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     scan = sub.add_parser("scan", help="audit files by extension and file name")
     scan.add_argument("paths", nargs="*", help="files or directories (default: .)")
-    scan.add_argument("--format", choices=("text", "json", "sarif"), default="text")
+    scan.add_argument(
+        "--format",
+        choices=("text", "json", "sarif", "markdown"),
+        default="text",
+        help="markdown is for a pull-request comment",
+    )
     scan.add_argument("--fail-on", choices=FAIL_ON, default="error", help="exit 1 at or above this level")
     scan.add_argument("--only", action="append", default=[], metavar="ENGINE", help="restrict to these engines")
     scan.add_argument("--exclude", action="append", default=[], metavar="SUBSTRING", help="skip paths containing this")
