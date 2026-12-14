@@ -96,7 +96,7 @@ seclint mcp                                      # stdio 上的 MCP server
 | `cron` | cronlint | `crontab`、`/etc/cron.d/*` | 单文件 |
 
 已接入 8 个，路线见 [docs/ROADMAP.md](docs/ROADMAP.md)。新增一个引擎 = 把包复制进
-`vendor/` + 在 `registry.py` 加一行，见 [docs/engines.md](docs/engines.md)。
+`vendor/` + 在 `registry.py` 加一行，见 [docs/engines.md](docs/engines.md) 与 [CONTRIBUTING.md](CONTRIBUTING.md)；和 trivy / gitleaks / checkov 的分工写在 [docs/COMPARISON.md](docs/COMPARISON.md)。
 
 重叠是故意的，而且现在跨两种格式：三支引擎读 Dockerfile（layerlint / docklint / secretsweep），
 三支读 compose 文件（docklint / composelint / secretsweep），两支读 `.env`（envlint 判结构、secretsweep 判取值）。
