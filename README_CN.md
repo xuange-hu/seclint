@@ -86,15 +86,17 @@ seclint mcp                                      # stdio 上的 MCP server
 | `container` | docklint | Dockerfile、compose、`.dockerignore` | 整棵树 |
 | `compose` | composelint | `docker-compose*.yml`、`compose*.yml` | 单文件 |
 | `secrets` | secretsweep | 所有文本文件 | 整棵树 |
+| `env` | envlint | `.env`、`.env.*` | 单文件 |
 | `tls` | tlslint | `*.pem`、`*.crt`、`*.der` | 单文件 |
 | `sshd` | sshdguard | `sshd_config` 及其变体 | 单文件 |
 | `cron` | cronlint | `crontab`、`/etc/cron.d/*` | 单文件 |
 
-已接入 7 个，路线见 [docs/ROADMAP.md](docs/ROADMAP.md)。新增一个引擎 = 把包复制进
+已接入 8 个，路线见 [docs/ROADMAP.md](docs/ROADMAP.md)。新增一个引擎 = 把包复制进
 `vendor/` + 在 `registry.py` 加一行，见 [docs/engines.md](docs/engines.md)。
 
 重叠是故意的，而且现在跨两种格式：三支引擎读 Dockerfile（layerlint / docklint / secretsweep），
-三支读 compose 文件（docklint / composelint / secretsweep）。这让"互证"是实测结果，而不是承诺。
+三支读 compose 文件（docklint / composelint / secretsweep），两支读 `.env`（envlint 判结构、secretsweep 判取值）。
+这让"互证"是实测结果，而不是承诺。
 
 ## 在"已经一堆问题"的仓库上落地
 
