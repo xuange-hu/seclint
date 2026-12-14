@@ -11,7 +11,8 @@
   as a directory. `doctor` reports all ten engines from inside the zip.
 - The zipapp deliberately does not bundle PyYAML, so `workflowlint` says
   MISSING when it cannot import — printed, not hidden.
-- 63 tests, three of which build the archive and run it from `/`.
+- 54 tests (`python -m unittest discover -s tests`), three of which build the
+  archive and run it from `/`.
 
 ## 0.12.0 — 2026-12-14
 
@@ -20,7 +21,7 @@
   overwrite an existing file (`--force` replaces), and prints the three steps
   that actually adopt it: scan, record a baseline if the repo already fails,
   commit both.
-- 60 tests. The generated workflow is scanned by the tool in the same suite,
+- Four new tests for `init`. The generated workflow is scanned by the tool in the same suite,
   so "the workflow we ship" cannot drift from "the workflow we recommend".
 
 ## 0.11.1 — 2026-12-14
@@ -35,7 +36,7 @@
   terminal. One table row per finding, corroboration rendered as the list of
   engines that agree (in bold) instead of a glyph, pipes escaped, and a clean
   scan says so in one sentence.
-- 56 tests.
+- Four new tests for the Markdown rendering.
 
 ## 0.10.0 — 2026-12-14
 
