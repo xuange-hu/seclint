@@ -45,6 +45,30 @@ class Fingerprint(unittest.TestCase):
             baseline.fingerprint(result("R1", "a", 1, "secret found")),
         )
 
+    def test_time_relative_counts_do_not_change_the_id(self):
+        """A baseline written on Monday must survive the Tuesday run."""
+        monday = result(
+            "TLS020", "a/soon.pem", 1,
+            "The certificate has expired: notAfter=260626000000Z (2026-06-26T00:00:00+00:00), 173 days ago",
+        )
+        tuesday = result(
+            "TLS020", "a/soon.pem", 3,
+            "The certificate has expired: notAfter=260626000000Z (2026-06-26T00:00:00+00:00), 174 days ago",
+        )
+        self.assertEqual(baseline.fingerprint(monday), baseline.fingerprint(tuesday))
+
+    def test_other_numbers_still_distinguish(self):
+        one = result("R1", "a/.env", 2, "Database password assignment (entropy=2.81)")
+        two = result("R1", "a/.env", 2, "Database password assignment (entropy=3.68)")
+        self.assertNotEqual(baseline.fingerprint(one), baseline.fingerprint(two))
+
+    def test_old_baseline_format_is_rejected_loudly(self):
+        with tempfile.TemporaryDirectory() as folder:
+            stale = Path(folder) / "baseline.json"
+            stale.write_text(json.dumps({"version": 1, "accepted": []}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                baseline.load(stale)
+
 
 class RoundTrip(unittest.TestCase):
     def test_apply_drops_only_accepted_findings(self):

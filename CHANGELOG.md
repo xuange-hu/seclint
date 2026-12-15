@@ -5,6 +5,15 @@
 - **First PyPI release**: `pip install seclint` now installs the dispatcher
   and all ten vendored engines as a wheel and sdist. `publish.yml` publishes on
   release via PyPI Trusted Publishing — no token in CI, nothing to rotate.
+- Baselines survive midnights: time-relative wording in engine messages
+  ("173 days ago", "17 days") is neutralised before fingerprinting, so a
+  baseline written on Monday no longer explodes on Tuesday — the 0.13.0
+  baseline did exactly that on its first cross-day CI run. Baseline format
+  is now 2; older files are rejected loudly instead of silently matching
+  nothing.
+- `publish.yml` passes its workflow input through `env:`, never by `${{ }}`
+  interpolation into a shell script — WF003 on our own gate, fixed by the
+  rule it exists to enforce.
 - `tests/conftest.py` bootstraps `src/` and `vendor/` onto `sys.path`, so a
   bare clone runs `python -m pytest` without installing anything first.
 - The version is now single-sourced: `pyproject.toml` reads it dynamically

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "accepted": [
     {
       "fingerprint": "bf534873ba2a0f69",
@@ -338,7 +338,7 @@
       "message": "Database password assignment (confidence=likely, entropy=3.68, masked=Sup3************rd); bucket:test"
     },
     {
-      "fingerprint": "e3d3405cfe43e11f",
+      "fingerprint": "8dc22897cd030f38",
       "rule": "TLS023",
       "uri": "tests/fixtures/leaf.pem",
       "level": "note",
@@ -443,11 +443,11 @@
       "message": "Database password assignment (confidence=likely, entropy=2.95, masked=hunt***\\n); bucket:test"
     },
     {
-      "fingerprint": "296ebdc339efb6d6",
+      "fingerprint": "63779d1c7e6f0b5e",
       "rule": "TLS022",
       "uri": "vendor/tlslint/data/demo/caleaf.pem",
       "level": "warning",
-      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 16 days left"
     },
     {
       "fingerprint": "932c90a9490c72c2",
@@ -478,11 +478,11 @@
       "message": "The leaf certificate is marked as a CA: basicConstraints CA:TRUE (pathlen=0)"
     },
     {
-      "fingerprint": "650c1b4fae7e3dc0",
+      "fingerprint": "145ac1d212911eea",
       "rule": "TLS022",
       "uri": "vendor/tlslint/data/demo/clientauth.pem",
       "level": "warning",
-      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 16 days left"
     },
     {
       "fingerprint": "f6805dfb7762d845",
@@ -513,11 +513,11 @@
       "message": "The commonName is not also in subjectAltName: CN=clientauth.example.com is not among client.example.com"
     },
     {
-      "fingerprint": "8295157d10512fd7",
+      "fingerprint": "9054e83a6dade0ea",
       "rule": "TLS022",
       "uri": "vendor/tlslint/data/demo/cnonly.pem",
       "level": "warning",
-      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 16 days left"
     },
     {
       "fingerprint": "d5d6ecc37b4b85db",
@@ -527,11 +527,11 @@
       "message": "The certificate has no subjectAltName: no subjectAltName; commonName=cnonly.example.com"
     },
     {
-      "fingerprint": "77df7e0cbca87d26",
+      "fingerprint": "e41050ec05becae1",
       "rule": "TLS022",
       "uri": "vendor/tlslint/data/demo/cnsplit.pem",
       "level": "warning",
-      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 16 days left"
     },
     {
       "fingerprint": "f41e902e22a316cd",
@@ -541,11 +541,11 @@
       "message": "The commonName is not also in subjectAltName: CN=cnsplit.example.com is not among other.example.com"
     },
     {
-      "fingerprint": "510c3ab862a9de4c",
+      "fingerprint": "e56d15105a64749a",
       "rule": "TLS022",
       "uri": "vendor/tlslint/data/demo/dup.pem",
       "level": "warning",
-      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 16 days left"
     },
     {
       "fingerprint": "9c5c9d0eae769c50",
@@ -555,11 +555,11 @@
       "message": "subjectAltName contains a duplicate name: dNSName=dup.example.com appears more than once"
     },
     {
-      "fingerprint": "afd8b1ae592d1b43",
+      "fingerprint": "c124033d86c1b973",
       "rule": "TLS022",
       "uri": "vendor/tlslint/data/demo/ec256k1.pem",
       "level": "warning",
-      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 16 days left"
     },
     {
       "fingerprint": "784136cf5cab8be4",
@@ -576,11 +576,11 @@
       "message": "The commonName is not also in subjectAltName: CN=ec256k1.example.com is not among good.example.com, www.good.example.com"
     },
     {
-      "fingerprint": "a30a013b179ec63c",
+      "fingerprint": "1ab8d195d2821b30",
       "rule": "TLS020",
       "uri": "vendor/tlslint/data/demo/expired.pem",
       "level": "error",
-      "message": "The certificate has expired: notAfter=200201000000Z (2020-02-01T00:00:00+00:00), 2509 days ago"
+      "message": "The certificate has expired: notAfter=200201000000Z (2020-02-01T00:00:00+00:00), 2510 days ago"
     },
     {
       "fingerprint": "cac501faef07ecb5",
@@ -590,18 +590,18 @@
       "message": "The commonName is not also in subjectAltName: CN=expired.example.com is not among good.example.com, www.good.example.com"
     },
     {
-      "fingerprint": "2089cf5c123d0c5d",
+      "fingerprint": "fe2f7f6b42a9cd20",
       "rule": "TLS022",
       "uri": "vendor/tlslint/data/demo/good.pem",
       "level": "warning",
-      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 16 days left"
     },
     {
-      "fingerprint": "830de8e6b01cb45f",
+      "fingerprint": "ce9a9df59673ec23",
       "rule": "TLS022",
       "uri": "vendor/tlslint/data/demo/ku.pem",
       "level": "warning",
-      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 16 days left"
     },
     {
       "fingerprint": "36d16bd7b6f27936",
@@ -611,7 +611,7 @@
       "message": "keyUsage does not allow the certificate to be a TLS server: keyUsage=keyCertSign"
     },
     {
-      "fingerprint": "d460fbccfeaf98c0",
+      "fingerprint": "16809b78c1bfd80f",
       "rule": "TLS023",
       "uri": "vendor/tlslint/data/demo/long.pem",
       "level": "note",
@@ -625,11 +625,11 @@
       "message": "The commonName is not also in subjectAltName: CN=long.example.com is not among good.example.com, www.good.example.com"
     },
     {
-      "fingerprint": "cf6d02dcb32dd9f7",
+      "fingerprint": "3b19055416e5651f",
       "rule": "TLS022",
       "uri": "vendor/tlslint/data/demo/mismatch.pem",
       "level": "warning",
-      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 16 days left"
     },
     {
       "fingerprint": "1d20e4ec624f7fc2",
@@ -639,11 +639,11 @@
       "message": "The two copies of the signature algorithm disagree: tbsCertificate.signature=sha384WithRSAEncryption but Certificate.signatureAlgorithm=sha256WithRSAEncryption"
     },
     {
-      "fingerprint": "529e6bfb2fa78442",
+      "fingerprint": "f9aa1043ae6fd782",
       "rule": "TLS022",
       "uri": "vendor/tlslint/data/demo/noaia.pem",
       "level": "warning",
-      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 16 days left"
     },
     {
       "fingerprint": "5f0dc85974228e3d",
@@ -674,11 +674,11 @@
       "message": "The commonName is not also in subjectAltName: CN=notyet.example.com is not among good.example.com, www.good.example.com"
     },
     {
-      "fingerprint": "2834230b0b385d44",
+      "fingerprint": "9a0661fcbe60175d",
       "rule": "TLS022",
       "uri": "vendor/tlslint/data/demo/rsa1024.pem",
       "level": "warning",
-      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 16 days left"
     },
     {
       "fingerprint": "459e7a598e4b85b6",
@@ -695,11 +695,11 @@
       "message": "The commonName is not also in subjectAltName: CN=rsa1024.example.com is not among good.example.com, www.good.example.com"
     },
     {
-      "fingerprint": "e4d27ba2a7da0e92",
+      "fingerprint": "69faeb3a3e21850b",
       "rule": "TLS022",
       "uri": "vendor/tlslint/data/demo/selfsigned.pem",
       "level": "warning",
-      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 16 days left"
     },
     {
       "fingerprint": "6f77e4077e6e2a4c",
@@ -709,11 +709,11 @@
       "message": "The certificate is self-signed: issuer == subject == C=US,O=tlslint,CN=selfsigned.example.com"
     },
     {
-      "fingerprint": "6edf01b1fcb1d84e",
+      "fingerprint": "c8a7f27cc22fa030",
       "rule": "TLS022",
       "uri": "vendor/tlslint/data/demo/sha1.pem",
       "level": "warning",
-      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 16 days left"
     },
     {
       "fingerprint": "f10f95f9488f9682",
@@ -730,11 +730,11 @@
       "message": "The commonName is not also in subjectAltName: CN=sha1.example.com is not among good.example.com, www.good.example.com"
     },
     {
-      "fingerprint": "af65af3790104cd8",
+      "fingerprint": "5ecd80401e53b32b",
       "rule": "TLS020",
       "uri": "vendor/tlslint/data/demo/soon.pem",
       "level": "error",
-      "message": "The certificate has expired: notAfter=260626000000Z (2026-06-26T00:00:00+00:00), 172 days ago"
+      "message": "The certificate has expired: notAfter=260626000000Z (2026-06-26T00:00:00+00:00), 173 days ago"
     },
     {
       "fingerprint": "de4051ad58fb9178",
@@ -744,11 +744,11 @@
       "message": "The commonName is not also in subjectAltName: CN=soon.example.com is not among good.example.com, www.good.example.com"
     },
     {
-      "fingerprint": "65133a6caa2199d5",
+      "fingerprint": "f1a05a32412dbf9b",
       "rule": "TLS022",
       "uri": "vendor/tlslint/data/demo/wildcard.pem",
       "level": "warning",
-      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 17 days left"
+      "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 16 days left"
     },
     {
       "fingerprint": "b4a2f42e1ce68f52",
@@ -779,7 +779,7 @@
       "message": "The commonName is not also in subjectAltName: CN=wildcard.example.com is not among *.example.com"
     },
     {
-      "fingerprint": "057e7c84fbc57493",
+      "fingerprint": "8058ad5d70dcdb2f",
       "rule": "TLS023",
       "uri": "vendor/tlslint/data/lab.pem",
       "level": "note",
@@ -800,7 +800,7 @@
       "message": "The certificate is self-signed: issuer == subject == C=US,O=tlslint,CN=localhost"
     },
     {
-      "fingerprint": "df0ae05cc38f567b",
+      "fingerprint": "2df9707ea2136433",
       "rule": "TLS023",
       "uri": "vendor/tlslint/data/mismatched.pem",
       "level": "note",

@@ -30,13 +30,18 @@ jobs:
       # pypi.org. Until that one-time setup happens, an upload would fail with
       # "invalid-publisher" and paint a red X that nobody can tell apart from
       # "the package is broken". So: ask first, skip deliberately.
+      # (inputs.force reaches the script through env:, never by interpolation —
+      # interpolating ${{ }} into a run: block is the injection this gate
+      # exists to catch.)
       - id: check
+        env:
+          FORCE_FIRST_PUBLISH: ${{ inputs.force }}
         run: |
           code=$(curl -s -o /dev/null -w "%{http_code}" https://pypi.org/pypi/seclint/json || true)
           echo "pypi status: $code"
           if [ "$code" = "200" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
-          elif [ "${{ inputs.force }}" = "true" ]; then
+          elif [ "$FORCE_FIRST_PUBLISH" = "true" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
             echo "::notice::forced first publish — a pending Trusted Publisher must already be configured on pypi.org (owner xuange-hu, repo seclint, workflow publish.yml, environment pypi)."
           else

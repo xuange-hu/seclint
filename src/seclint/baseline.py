@@ -6,15 +6,23 @@ turns the tool from a demo into something a real codebase can switch on.
 
 A finding is identified by rule, file and message — deliberately not by line,
 so reformatting a file or inserting a line above does not resurrect everything.
+
+Some engine messages embed time-relative counts ("173 days ago", "17 days").
+That text changes every single day, so a baseline written on Monday would
+explode on Tuesday. Those phrases are neutralised to "~t" before hashing:
+still distinguishable from every other message, but stable across midnights.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
-FORMAT = 1
+FORMAT = 2
+
+_TIMEY = re.compile(r"\b\d+\s+(?:days?|hours?|minutes?|weeks?|months?|years?)\b", re.IGNORECASE)
 
 
 def _fields(result: dict) -> tuple[str, str, str]:
@@ -30,9 +38,10 @@ def _fields(result: dict) -> tuple[str, str, str]:
 
 
 def fingerprint(result: dict) -> str:
-    """Stable id for one finding, insensitive to line numbers and ordering."""
+    """Stable id for one finding, insensitive to line numbers, ordering and
+    time-relative wording ("173 days ago" today, "174" tomorrow — same id)."""
     rule, uri, message = _fields(result)
-    normalised = " ".join(message.split()).lower()
+    normalised = _TIMEY.sub("~t", " ".join(message.split()).lower())
     blob = f"{rule}|{uri}|{normalised}".encode("utf-8")
     return hashlib.sha1(blob).hexdigest()[:16]
 
@@ -72,6 +81,15 @@ def load(path: Path) -> set[str]:
     if not path.exists():
         return set()
     payload = json.loads(path.read_text(encoding="utf-8"))
+    version = payload.get("version")
+    if version is not None and version != FORMAT:
+        # Fingerprints from older formats are computed differently and would
+        # silently match nothing — a flood of phantom "new" findings. Loud
+        # beats silent: tell the reader to regenerate.
+        raise ValueError(
+            f"baseline format is {version}, this seclint expects {FORMAT}; "
+            "regenerate it with --write-baseline"
+        )
     entries = payload.get("accepted") or payload.get("findings") or []
     return {entry.get("fingerprint", "") for entry in entries if entry.get("fingerprint")}
 
