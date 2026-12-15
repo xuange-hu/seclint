@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "seclint"
-version = "0.13.0"
+dynamic = ["version"]
 description = "One command that runs every config auditor in the fleet and merges the evidence into a single SARIF report."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -39,10 +39,16 @@ seclint = "seclint.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/xuange-hu/seclint"
+Repository = "https://github.com/xuange-hu/seclint"
 Issues = "https://github.com/xuange-hu/seclint/issues"
+Changelog = "https://github.com/xuange-hu/seclint/blob/main/CHANGELOG.md"
+Security = "https://github.com/xuange-hu/seclint/blob/main/SECURITY.md"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
+
+[tool.setuptools.dynamic]
+version = { attr = "seclint.__about__.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["src", "vendor"]

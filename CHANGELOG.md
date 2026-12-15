@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.13.1 — 2026-12-15
+
+- **First PyPI release**: `pip install seclint` now installs the dispatcher
+  and all ten vendored engines as a wheel and sdist. `publish.yml` publishes on
+  release via PyPI Trusted Publishing — no token in CI, nothing to rotate.
+- `tests/conftest.py` bootstraps `src/` and `vendor/` onto `sys.path`, so a
+  bare clone runs `python -m pytest` without installing anything first.
+- The version is now single-sourced: `pyproject.toml` reads it dynamically
+  from `seclint/__about__.py`, so the CLI banner and the wheel metadata can
+  no longer drift apart.
+- README: PyPI version badge, `pip install` first in the quick start, and
+  absolute image URLs — relative paths render on GitHub but not on PyPI.
+
 ## 0.13.0 — 2026-12-14
 
 - **`seclint.pyz`**: `tools/build_pyz.py` packs the dispatcher and the vendored

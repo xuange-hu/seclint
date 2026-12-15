@@ -1,0 +1,85 @@
+name: Publish
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "First release only: publish even while PyPI still returns 404 for the project (requires a pending Trusted Publisher configured on pypi.org)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    name: Is the project registered on PyPI?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+    steps:
+      # Trusted Publishing needs a publisher configured for this repository on
+      # pypi.org. Until that one-time setup happens, an upload would fail with
+      # "invalid-publisher" and paint a red X that nobody can tell apart from
+      # "the package is broken". So: ask first, skip deliberately.
+      - id: check
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" https://pypi.org/pypi/seclint/json || true)
+          echo "pypi status: $code"
+          if [ "$code" = "200" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          elif [ "${{ inputs.force }}" = "true" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::forced first publish — a pending Trusted Publisher must already be configured on pypi.org (owner xuange-hu, repo seclint, workflow publish.yml, environment pypi)."
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::seclint is not on PyPI yet. Either upload once with twine, or configure a pending Trusted Publisher on pypi.org and re-run this workflow with force=true."
+          fi
+
+  build:
+    needs: preflight
+    if: needs.preflight.outputs.ready == 'true'
+    name: Build distributions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Build sdist and wheel
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
+
+  publish:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi
+    permissions:
+      # Required for PyPI Trusted Publishing (OIDC) - no API token needed.
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # release/v1

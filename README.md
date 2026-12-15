@@ -3,11 +3,12 @@
 **One command that runs every config auditor you have and merges the evidence into one SARIF report.**
 
 [![CI](https://github.com/xuange-hu/seclint/actions/workflows/ci.yml/badge.svg)](https://github.com/xuange-hu/seclint/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/seclint.svg?color=blue)](https://pypi.org/project/seclint/)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![SARIF 2.1.0](https://img.shields.io/badge/output-SARIF%202.1.0-orange)](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html)
 
-![seclint: dispatch by file name, one process per engine, merge, corroborate](docs/img/fleet.svg)
+![seclint: dispatch by file name, one process per engine, merge, corroborate](https://raw.githubusercontent.com/xuange-hu/seclint/main/docs/img/fleet.svg)
 
 Your `Dockerfile`, your `sshd_config` and your `crontab` each deserve a specialist
 linter — and each already has one. What nobody has is the thing that runs them
@@ -17,7 +18,7 @@ together and tells you **which findings two independent parsers agree on**.
 
 ```console
 $ seclint scan .
-seclint 0.12.0 · 10 engines · 8 files considered · 10 matched
+seclint 0.13.1 · 10 engines · 8 files considered · 10 matched
   secrets       3 files   4 findings
   dockerfile    1 files   6 findings
   container     2 files  10 findings
@@ -108,12 +109,12 @@ merge layer and the one tool an agent can call.
 ## Quick start
 
 ```bash
-# from a checkout, nothing to install
-PYTHONPATH=src:vendor python3 -m seclint scan .
-
-# or install it — not on PyPI yet, so install from the repo
-pip install "git+https://github.com/xuange-hu/seclint@v1"
+# install from PyPI — dispatcher plus all ten engines
+pip install seclint
 seclint scan .
+
+# or from a checkout, nothing to install
+PYTHONPATH=src:vendor python3 -m seclint scan .
 ```
 
 In CI, the action installs itself from its own checkout:
