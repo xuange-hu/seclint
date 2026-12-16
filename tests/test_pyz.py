@@ -52,7 +52,7 @@ class Zipapp(unittest.TestCase):
 
     def test_runs_without_being_installed(self):
         proc = subprocess.run(
-            [sys.executable, str(self.pyz), "doctor"], capture_output=True, text=True, cwd="/"
+            [sys.executable, str(self.pyz), "doctor"], capture_output=True, text=True, encoding='utf-8', errors='replace', cwd="/"
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertIn("secrets      ok", proc.stdout)
@@ -68,7 +68,7 @@ class Zipapp(unittest.TestCase):
             )
             proc = subprocess.run(
                 [sys.executable, str(self.pyz), "scan", scratch, "--fail-on", "none"],
-                capture_output=True, text=True, cwd="/",
+                capture_output=True, text=True, encoding='utf-8', errors='replace', cwd="/",
             )
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertIn("engines", proc.stdout.splitlines()[0])
