@@ -70,7 +70,8 @@ def changed_paths(root: Path, since: str | None = None) -> list[Path] | None:
     root = root if root.is_dir() else root.parent
     try:
         top = subprocess.run(
-            ["git", "-C", str(root), "rev-parse", "--show-toplevel"], capture_output=True, text=True, timeout=30
+            ["git", "-C", str(root), "rev-parse", "--show-toplevel"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30
         )
     except (OSError, subprocess.TimeoutExpired):
         return None
@@ -84,13 +85,38 @@ def changed_paths(root: Path, since: str | None = None) -> list[Path] | None:
     names: set[str] = set()
     for command in commands:
         try:
-            result = subprocess.run(command, capture_output=True, text=True, timeout=30)
+            result = subprocess.run(command, capture_output=True, text=True,
+                                   encoding="utf-8", errors="replace", timeout=30)
         except (OSError, subprocess.TimeoutExpired):
             return None
         if result.returncode != 0:
             return None
         names.update(line.strip() for line in result.stdout.splitlines() if line.strip())
     return [repository / name for name in sorted(names) if (repository / name).exists()]
+
+
+def toplevel(root: Path) -> Path | None:
+    """Git repository root of ``root``, or ``None`` outside a repository.
+
+    Report identities (URIs, fingerprints, baselines) must not depend on the
+    directory the user happened to invoke from, so the dispatcher anchors
+    them to the repository when there is one.
+    """
+    root = root if root.is_dir() else root.parent
+    try:
+        top = subprocess.run(
+            ["git", "-C", str(root), "rev-parse", "--show-toplevel"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=30,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if top.returncode != 0 or not top.stdout.strip():
+        return None
+    return Path(top.stdout.strip())
 
 
 def relative(path: Path, root: Path) -> str:

@@ -14,7 +14,7 @@ from typing import Any
 
 from . import registry, report, runner, suppress
 from .__about__ import __version__
-from .discover import plan
+from .discover import plan, toplevel
 from .sarif import merge, relativize
 
 PROTOCOL_VERSION = "2024-11-05"
@@ -71,10 +71,11 @@ def _tool_scan(arguments: dict[str, Any]) -> dict[str, Any]:
     matched = sum(len(files) for files in buckets.values())
     root = target if target.is_dir() else target.parent
     runs = runner.run_all(buckets, engines, root=root)
-    documents = [(item.engine.name, relativize(item.run, Path.cwd())) for item in runs if item.run]
+    anchor = toplevel(target) or Path.cwd()
+    documents = [(item.engine.name, relativize(item.run, anchor)) for item in runs if item.run]
     document = merge(documents, version=__version__)
     # 与 CLI 同一套语义：内联注释优先于基线，agent 拿到的是"人已经声明过"的结论
-    inline = suppress.apply(document, Path.cwd())
+    inline = suppress.apply(document, anchor)
     rows = [
         {"engine": item.engine.name, "files": item.file_count, "error": item.error}
         for item in runs
@@ -116,6 +117,8 @@ def _tool_explain(arguments: dict[str, Any]) -> dict[str, Any]:
             [sys.executable, "-m", engine.module, "explain", rule],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             env=runner._env(),
             timeout=60,
         )

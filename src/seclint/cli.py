@@ -71,18 +71,33 @@ def command_scan(args: argparse.Namespace) -> int:
                 file=sys.stderr,
             )
 
+    if len(roots) > 1:
+        # Tree-scoped engines take one directory to scan; with several roots
+        # there is no single tree, and silently substituting the whole working
+        # directory would report files the user did not ask for. Skip them
+        # loudly, the same way --changed does.
+        tree_engines = [engine.name for engine in engines if engine.scope != "file"]
+        if tree_engines and not args.quiet:
+            print(
+                f"seclint: multiple paths restricts to file-scoped engines; skipped {', '.join(tree_engines)} "
+                f"(scan one root for a full pass)",
+                file=sys.stderr,
+            )
+        engines = tuple(engine for engine in engines if engine.scope == "file")
+
     buckets, considered = plan(roots, engines, args.exclude or (), only_under)
     matched = sum(len(files) for files in buckets.values())
     root = roots[0] if len(roots) == 1 else Path.cwd()
     root = root if root.is_dir() else root.parent
     runs = runner.run_all(buckets, engines, root=root, jobs=args.jobs, timeout=args.timeout)
 
-    documents = [(item.engine.name, relativize(item.run, Path.cwd())) for item in runs if item.run]
+    anchor = discover.toplevel(roots[0]) or Path.cwd()
+    documents = [(item.engine.name, relativize(item.run, anchor)) for item in runs if item.run]
     document = merge(documents, version=__version__)
 
     # Inline directives run before the baseline: a comment naming the rule is a
     # narrower statement than a whole-file baseline entry, so it must win.
-    inline = suppress.apply(document, Path.cwd(), enabled=not args.no_inline_ignores)
+    inline = suppress.apply(document, anchor, enabled=not args.no_inline_ignores)
     if inline.unused and not args.quiet:
         print(f"seclint: {inline.unused} inline directive(s) matched nothing "
               f"(stale ignore or wrong rule id)", file=sys.stderr)
@@ -121,6 +136,16 @@ def command_scan(args: argparse.Namespace) -> int:
     if failures and not args.quiet:
         for row in failures:
             print(f"seclint: {row['engine']}: {row['error']}", file=sys.stderr)
+
+    produced = [item for item in runs if item.run is not None]
+    if failures and not produced:
+        # Every selected engine failed to produce a report. "No findings"
+        # from a scanner that could not run is not a pass, and this is not
+        # the documented degraded mode either -- that requires the other
+        # engines to still have reported.
+        if not args.quiet:
+            print("seclint: no engine produced a report", file=sys.stderr)
+        return 2
 
     return report.exit_code(document, args.fail_on)
 

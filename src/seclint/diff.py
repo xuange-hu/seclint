@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 from .sarif import _line, _text, _uri
+from .baseline import _TIMEY
 
 LEVEL_ORDER = {"none": 0, "note": 1, "warning": 2, "error": 3}
 
@@ -38,7 +39,8 @@ class Item:
 
     @property
     def fingerprint(self) -> str:
-        blob = "|".join((self.rule, self.uri, " ".join(self.message.split()).lower()))
+        normalised = _TIMEY.sub("~t", " ".join(self.message.split()).lower())
+        blob = "|".join((self.rule, self.uri, normalised))
         return hashlib.sha1(blob.encode("utf-8")).hexdigest()[:16]
 
 
