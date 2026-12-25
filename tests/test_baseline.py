@@ -62,10 +62,27 @@ class Fingerprint(unittest.TestCase):
         two = result("R1", "a/.env", 2, "Database password assignment (entropy=3.68)")
         self.assertNotEqual(baseline.fingerprint(one), baseline.fingerprint(two))
 
-    def test_old_baseline_format_is_rejected_loudly(self):
+    def test_old_baseline_format_is_migrated_not_fatal(self):
+        """A v1 baseline from seclint 0.13.0 must keep working after upgrading."""
+        old_result = result("R1", "a/Dockerfile", 2, "cert expires 173 days ago")
+        v1_blob = "R1|a/Dockerfile|cert expires 173 days ago"
+        import hashlib
+        v1_fp = hashlib.sha1(v1_blob.encode("utf-8")).hexdigest()[:16]
         with tempfile.TemporaryDirectory() as folder:
             stale = Path(folder) / "baseline.json"
-            stale.write_text(json.dumps({"version": 1, "accepted": []}), encoding="utf-8")
+            stale.write_text(json.dumps({"version": 1, "accepted": [
+                {"fingerprint": v1_fp, "rule": "R1", "uri": "a/Dockerfile",
+                 "message": "cert expires 173 days ago"}
+            ]}), encoding="utf-8")
+            accepted = baseline.load(stale)
+        today = result("R1", "a/Dockerfile", 2, "cert expires 174 days ago")
+        self.assertIn(baseline.fingerprint(old_result), accepted)
+        self.assertIn(baseline.fingerprint(today), accepted)
+
+    def test_future_baseline_format_is_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            stale = Path(folder) / "baseline.json"
+            stale.write_text(json.dumps({"version": 99, "accepted": []}), encoding="utf-8")
             with self.assertRaises(ValueError):
                 baseline.load(stale)
 

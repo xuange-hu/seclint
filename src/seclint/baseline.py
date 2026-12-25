@@ -37,13 +37,17 @@ def _fields(result: dict) -> tuple[str, str, str]:
     return rule, uri, message
 
 
+def _fingerprint_fields(rule: str, uri: str, message: str) -> str:
+    normalised = _TIMEY.sub("~t", " ".join(message.split()).lower())
+    blob = f"{rule}|{uri}|{normalised}".encode("utf-8")
+    return hashlib.sha1(blob).hexdigest()[:16]
+
+
 def fingerprint(result: dict) -> str:
     """Stable id for one finding, insensitive to line numbers, ordering and
     time-relative wording ("173 days ago" today, "174" tomorrow — same id)."""
     rule, uri, message = _fields(result)
-    normalised = _TIMEY.sub("~t", " ".join(message.split()).lower())
-    blob = f"{rule}|{uri}|{normalised}".encode("utf-8")
-    return hashlib.sha1(blob).hexdigest()[:16]
+    return _fingerprint_fields(rule, uri, message)
 
 
 def build(document: dict) -> dict:
@@ -82,15 +86,26 @@ def load(path: Path) -> set[str]:
         return set()
     payload = json.loads(path.read_text(encoding="utf-8"))
     version = payload.get("version")
-    if version is not None and version != FORMAT:
-        # Fingerprints from older formats are computed differently and would
-        # silently match nothing — a flood of phantom "new" findings. Loud
-        # beats silent: tell the reader to regenerate.
+    if version is not None and version not in (1, FORMAT):
         raise ValueError(
             f"baseline format is {version}, this seclint expects {FORMAT}; "
             "regenerate it with --write-baseline"
         )
     entries = payload.get("accepted") or payload.get("findings") or []
+    if version == 1:
+        # v1 -> v2 only changed time-relative wording in the hash input. Keep the
+        # stored fingerprint (identical for non-timey messages) and add the v2
+        # fingerprint recomputed from the stored fields, so an old baseline keeps
+        # suppressing findings instead of crashing CI (real-world regression:
+        # composelint's baseline written by seclint 0.13.0).
+        accepted = set()
+        for entry in entries:
+            if entry.get("fingerprint"):
+                accepted.add(entry["fingerprint"])
+            rule, uri, message = entry.get("rule"), entry.get("uri"), entry.get("message")
+            if rule or uri or message:
+                accepted.add(_fingerprint_fields(rule or "", uri or "", message or ""))
+        return accepted
     return {entry.get("fingerprint", "") for entry in entries if entry.get("fingerprint")}
 
 
