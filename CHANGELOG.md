@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.13.2 — 2026-12-26
+
+- Re-vendored `envlint` (0.3.0) and `composelint` (0.4.0):
+  - `envlint`: quoted values may span lines; findings still point at the start
+    line; a stray unclosed quote stays a one-line ENV011. New opt-in ENV030
+    (`--check-ignored`) is not run by the dispatcher.
+  - `composelint`: three new warning rules — CMP016 (unsafe `sysctls`),
+    CMP017 (unlimited `ulimits`), CMP018 (`deploy` without memory/CPU limits).
+- Self-scan against the committed baseline still reports 0 error / 0 warning
+  (120 baseline entries, 2 note findings); 72 tests pass.
+
 ## 0.13.1 — 2026-12-15
 
 - **First PyPI release**: `pip install seclint` now installs the dispatcher

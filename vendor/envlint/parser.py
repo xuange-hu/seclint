@@ -106,11 +106,29 @@ def parse_line(raw: str, lineno: int) -> Optional[Entry]:
 
 def parse_text(text: str, path: Path) -> EnvFile:
     env = EnvFile(path=path)
-    for index, raw in enumerate(text.splitlines(), start=1):
-        entry = parse_line(raw, index)
-        if entry is None:
-            continue
-        env.entries.append(entry)
+    lines = text.splitlines()
+    index = 0
+    while index < len(lines):
+        start = index + 1
+        entry = parse_line(lines[index], start)
+        if entry is not None and entry.unclosed_quote and entry.quote:
+            # A value inside quotes may span lines (a pasted certificate is the
+            # usual reason). Only join when a closing quote actually exists
+            # later in the file; a stray unclosed quote stays a one-line
+            # ENV011 instead of swallowing every line after it.
+            joined = lines[index]
+            look = index + 1
+            while look < len(lines):
+                joined = joined + "\n" + lines[look]
+                probe = parse_line(joined, start)
+                if not probe.unclosed_quote:
+                    entry = probe
+                    index = look
+                    break
+                look += 1
+        if entry is not None:
+            env.entries.append(entry)
+        index += 1
     return env
 
 

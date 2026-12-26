@@ -1,13 +1,15 @@
 """The rules.
 
-Fifteen checks over one file format. Each one exists because a loader, a shell,
-or a person made a different assumption about the same line — and the failure was
-silent. The message says what breaks, not "consider reviewing".
+Sixteen checks over one file format (ENV030 is opt-in via ``--check-ignored``).
+Each one exists because a loader, a shell, or a person made a different assumption
+about the same line — and the failure was silent. The message says what breaks,
+not "consider reviewing".
 """
 
 from __future__ import annotations
 
 import re
+import subprocess
 from dataclasses import dataclass
 from typing import Callable, Dict, Iterable, Iterator, List
 
@@ -148,6 +150,27 @@ def check_shell_identifier(env: EnvFile) -> Iterator[Finding]:
                      f"will both fail on it")
 
 
+def _git_tracked(path) -> bool:
+    """True when git's index already contains this file. Never raises."""
+    try:
+        resolved = path.resolve()
+        result = subprocess.run(
+            ["git", "-C", str(resolved.parent), "ls-files", "--error-unmatch", "--", resolved.name],
+            capture_output=True, text=True, timeout=5,
+        )
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return False
+    return result.returncode == 0
+
+
+def check_git_tracked(env: EnvFile) -> Iterator[Finding]:
+    if env.path.name and _git_tracked(env.path):
+        yield Finding(RULE_GIT_TRACKED.id, RULE_GIT_TRACKED.level, 1, env.path.name,
+                      f"`{env.path.name}` is tracked by git; a committed .env is in the repository history even "
+                      f"after a later commit deletes it, and every value in it must be treated as leaked",
+                      RULE_GIT_TRACKED.fix)
+
+
 RULE_SECRET = Rule("ENV001", ERROR, "secret-shaped key with a literal value",
                    "Keep real values out of the repository: read them from the environment, a secret manager, or a "
                    "`.env` that is git-ignored, and commit only the key with an empty value.", check_secret_literal)
@@ -177,10 +200,15 @@ RULE_QUOTE = Rule("ENV011", ERROR, "unbalanced quote",
                   "Close the quote; everything after it is being read as part of the value.", check_unbalanced_quote)
 RULE_IDENTIFIER = Rule("ENV012", NOTE, "key is not a valid shell identifier",
                        "Rename to letters, digits and underscores, not starting with a digit.", check_shell_identifier)
+RULE_GIT_TRACKED = Rule("ENV030", ERROR, ".env file is tracked by git",
+                        "Remove it from the index (`git rm --cached .env`), add it to `.gitignore`, and rotate every "
+                        "value it held — deleting the file in a new commit does not remove it from history.",
+                        check_git_tracked)
 
 RULE_ORDER: List[Rule] = [
     RULE_SECRET, RULE_DUPLICATE, RULE_UNQUOTED_SPACE, RULE_HASH, RULE_EMPTY_SECRET, RULE_LOWERCASE,
     RULE_URL_CREDENTIALS, RULE_EXPORT, RULE_TRAILING_SPACE, RULE_ESCAPE, RULE_QUOTE, RULE_IDENTIFIER,
+    RULE_GIT_TRACKED,
 ]
 
 RULES: Dict[str, Rule] = {rule.id: rule for rule in RULE_ORDER}
@@ -229,15 +257,19 @@ def all_rules() -> Dict[str, Rule]:
 
 
 def scan(env: EnvFile, only: Iterable[str] = (), example: EnvFile | None = None,
-         is_example: bool = False) -> List[Finding]:
+         is_example: bool = False, check_ignored: bool = False) -> List[Finding]:
     wanted = {item.upper() for item in only}
     findings: List[Finding] = []
     for rule in RULE_ORDER:
         if wanted and rule.id not in wanted:
             continue
+        # ENV030 asks git whether the file is committed; it is opt-in so a plain
+        # scan stays a pure function of the text it was given.
+        if rule.id == RULE_GIT_TRACKED.id and not (check_ignored or rule.id in wanted):
+            continue
         # An example file is supposed to be empty and to carry placeholders; the
         # interesting question there is ENV022 (a real value in a committed file).
-        if is_example and rule.id in ("ENV001", "ENV005"):
+        if is_example and rule.id in ("ENV001", "ENV005", RULE_GIT_TRACKED.id):
             continue
         findings.extend(rule.check(env))
     if example is not None:

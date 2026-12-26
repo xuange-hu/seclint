@@ -280,6 +280,78 @@ def devices(service: Service) -> Iterator[Finding]:
         )
 
 
+def unsafe_sysctls(service: Service) -> Iterator[Finding]:
+    node = service.node.get("sysctls")
+    if node is None:
+        return
+    entries = []
+    if node.kind == "mapping":
+        for key, child in node.items():
+            entries.append((key, child.as_text().strip(), child.line))
+    else:
+        for child in node.as_list():
+            text = child.as_text()
+            key, _, value = text.partition("=")
+            entries.append((key.strip(), value.strip(), child.line))
+    for key, value, line in entries:
+        lowered = key.lower()
+        forwarding = lowered == "net.ipv4.ip_forward" and value.lower() not in ("0", "false", "no", "")
+        if lowered.startswith("kernel.") or forwarding:
+            yield _finding(
+                "CMP016", WARNING, line, service.name,
+                f"`sysctls: {key}={value}` writes a kernel/network knob from inside the container; "
+                f"`kernel.*` is host-global and IP forwarding turns the container into a router "
+                f"for every network it can reach.",
+                "Drop the sysctl. If the service genuinely needs it, run it on a dedicated host "
+                "with a comment that says why.",
+            )
+
+
+def unlimited_ulimits(service: Service) -> Iterator[Finding]:
+    node = service.node.get("ulimits")
+    if node is None or node.kind != "mapping":
+        return
+    for name, child in node.items():
+        offending = []
+        if child.kind == "mapping":
+            for _, value_node in child.items():
+                if value_node.as_text().strip().lower() in ("-1", "unlimited"):
+                    offending.append(value_node.line)
+        elif child.as_text().strip().lower() in ("-1", "unlimited"):
+            offending.append(child.line)
+        for line in offending:
+            yield _finding(
+                "CMP017", WARNING, line, service.name,
+                f"`ulimits: {name}` is unlimited; the ceiling that caps a fork bomb or fd "
+                f"exhaustion is removed for this container.",
+                f"Set a finite `{name}` limit (soft and hard) so one runaway process cannot "
+                f"starve the host.",
+            )
+
+
+def no_resource_limits(service: Service) -> Iterator[Finding]:
+    deploy = service.node.get("deploy")
+    if deploy is None or deploy.kind != "mapping":
+        return
+    resources = deploy.get("resources")
+    limits = resources.get("limits") if resources is not None and resources.kind == "mapping" else None
+    if limits is not None and limits.kind == "mapping":
+        if limits.get("memory") is not None or limits.get("cpus") is not None:
+            return
+        line = limits.line
+    else:
+        if service.present("mem_limit") or service.present("cpus"):
+            return  # the non-deploy compose keys set the same ceiling
+        line = resources.line if resources is not None else deploy.line
+    yield _finding(
+        "CMP018", WARNING, line, service.name,
+        "`deploy.resources.limits` sets no memory or CPU ceiling; one runaway container can "
+        "starve every other service on the host.",
+        "Add `deploy.resources.limits` with at least `memory` (and `cpus`) so the kernel can "
+        "contain a leak or a fork storm.",
+    )
+
+
 RULE_ORDER: List[Rule] = [
     Rule("CMP001", ERROR, "privileged container", "cap_add only what is needed", privileged),
     Rule("CMP002", ERROR, "runtime socket mounted", "drop the mount", runtime_socket),
@@ -296,6 +368,9 @@ RULE_ORDER: List[Rule] = [
     Rule("CMP013", NOTE, "no healthcheck", "add healthcheck", no_healthcheck),
     Rule("CMP014", NOTE, "writable root filesystem", "read_only + tmpfs", writable_rootfs),
     Rule("CMP015", WARNING, "host device passed through", "drop the device", devices),
+    Rule("CMP016", WARNING, "unsafe sysctl", "drop kernel/forwarding sysctls", unsafe_sysctls),
+    Rule("CMP017", WARNING, "unlimited ulimit", "set a finite limit", unlimited_ulimits),
+    Rule("CMP018", WARNING, "no resource limits", "set deploy.resources.limits", no_resource_limits),
 ]
 
 RULES: Dict[str, Rule] = {rule.id: rule for rule in RULE_ORDER}
